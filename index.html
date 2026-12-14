@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#162B4D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Entrenador PWA Intensivo para el Concurso de Méritos PGN 2026 - Cargo Sustanciador 4SU-08" />
+  <title>PGN 2026 · Sustanciador 4SU-08 | Entrenador PWA</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather para lectura jurídica ergonómica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconografía limpia -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            navy: {
+              800: '#1E3A66',
+              900: '#162B4D',
+              950: '#0E1C33',
+            },
+            gold: {
+              400: '#D9B13B',
+              500: '#C59B27',
+              600: '#A37E1B',
+            },
+            emeraldPgn: {
+              500: '#1E7E5A',
+              600: '#166346',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos ergonómicos y transiciones suaves para tarjetas giratorias (Flashcards) */
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dark body {
+      background-color: #0F172A;
+      color: #F1F5F9;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(22, 43, 77, 0.25);
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(197, 155, 39, 0.35);
+    }
+    /* Animación entrada de vista */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row transition-colors duration-300 selection:bg-gold-500/30">
+
+  <!-- TOAST NOTIFICATION (Reemplazo elegante de alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+  <!-- MODAL DE INSTRUCCIONES PWA ANDROID -->
+  <div id="pwa-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gold-500/30 animate-view">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+            <i class="fa-brands fa-android"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-navy-900 dark:text-white">Instalar App en Android</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Acceso directo tipo aplicación nativa</p>
+          </div>
+        </div>
+        <button onclick="togglePwaModal(false)" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-lg">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p class="bg-cream dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          Esta plataforma está configurada como <strong>Aplicación Web Progresiva (PWA)</strong>. Tu progreso, checklist de 90 días y simulacros se guardan automáticamente en la memoria local de tu dispositivo.
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Abre este archivo o enlace en <strong>Google Chrome</strong> desde tu teléfono Android.</li>
+          <li>Toca el menú de opciones <strong>(<i class="fa-solid fa-ellipsis-vertical"></i>)</strong> en la esquina superior derecha del navegador.</li>
+          <li>Selecciona <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</li>
+          <li>Confirma tocando <strong>Instalar</strong> y aparecerá el ícono oficial <em>PGN 4SU-08</em> junto a tus apps.</li>
+        </ol>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="native-install-btn" class="hidden px-4 py-2.5 bg-emeraldPgn-500 hover:bg-emeraldPgn-600 text-white font-semibold rounded-xl text-sm transition">
+          <i class="fa-solid fa-download mr-1.5"></i> Instalar Ahora
+        </button>
+        <button onclick="togglePwaModal(false)" class="px-5 py-2.5 bg-navy-900 hover:bg-navy-800 text-white font-semibold rounded-xl text-sm transition">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR ESCRITORIO -->
+  <aside class="hidden md:flex md:w-72 md:flex-col md:fixed md:inset-y-0 bg-navy-900 text-white shadow-xl z-30">
+    <!-- Brand Header -->
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center font-extrabold text-lg shadow-md">
+          PGN
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold block">Convocatoria 260-2026</span>
+          <h1 class="font-bold text-base leading-tight">Sustanciador 4SU-08</h1>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center justify-between text-xs bg-navy-950/60 px-3 py-2 rounded-xl border border-white/10">
+        <span class="text-slate-300">Nivel Técnico · Planta Global</span>
+        <span class="px-2 py-0.5 rounded-full bg-emeraldPgn-500/20 text-emerald-300 font-semibold">Admitido</span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto" id="desktop-nav">
+      <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-gold-500 text-navy-950 shadow-md">
+        <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+        <span>Inicio y Ponderación</span>
+      </button>
+      <button data-tab="manual" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+        <i class="fa-solid fa-book-bookmark w-5 text-center"></i>
+        <span>Manual MC-M-01 (V.10)</span>
+      </button>
+      <button data-tab="pilares" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+        <i class="fa-solid fa-scale-balanced w-5 text-center"></i>
+        <span>4 Pilares y Flashcards</span>
+      </button>
+      <button data-tab="plan90" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+        <i class="fa-solid fa-calendar-check w-5 text-center"></i>
+        <span>Plan Intensivo 90 Días</span>
+      </button>
+      <button data-tab="simulacro" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+        <i class="fa-solid fa-file-signature w-5 text-center"></i>
+        <span>Simulacro Real (20 Casos)</span>
+      </button>
+    </nav>
+
+    <!-- Footer Controls -->
+    <div class="p-4 border-t border-white/10 space-y-2">
+      <button onclick="togglePwaModal(true)" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-gold-400 transition">
+        <i class="fa-brands fa-android text-base"></i>
+        <span>Instalar en Android (PWA)</span>
+      </button>
+      <button onclick="toggleDarkMode()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-white/15 hover:bg-white/5 text-xs text-slate-300 transition">
+        <i id="theme-icon-desktop" class="fa-solid fa-moon"></i>
+        <span id="theme-text-desktop">Modo Lectura Nocturna</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="flex-1 md:pl-72 flex flex-col min-h-screen pb-24 md:pb-10">
+    
+    <!-- TOP BAR MÓVIL -->
+    <header class="md:hidden sticky top-0 z-30 bg-navy-900 text-white px-4 py-3 shadow-md flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center font-extrabold text-sm">
+          PGN
+        </div>
+        <div>
+          <h1 class="font-bold text-sm leading-tight">Sustanciador 4SU-08</h1>
+          <span class="text-[11px] text-gold-400 block">Convocatoria No. 260-2026</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="togglePwaModal(true)" aria-label="Instalar App" class="p-2.5 rounded-xl bg-white/10 text-gold-400 active:scale-95 transition">
+          <i class="fa-brands fa-android"></i>
+        </button>
+        <button onclick="toggleDarkMode()" aria-label="Cambiar tema" class="p-2.5 rounded-xl bg-white/10 text-slate-200 active:scale-95 transition">
+          <i id="theme-icon-mobile" class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENEDOR DE VISTAS DINÁMICAS -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+      <!-- ========================================================= -->
+      <!-- MÓDULO 1: DASHBOARD DE PROGRESO Y REGLAS DEL CONCURSO     -->
+      <!-- ========================================================= -->
+      <section id="view-dashboard" class="view-section space-y-6 animate-view">
+        
+        <!-- Banner Institucional -->
+        <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 rounded-2xl p-6 sm:p-7 text-white shadow-lg relative overflow-hidden border border-gold-500/30">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-bold">
+                <i class="fa-solid fa-award"></i> MÉRITO CONSTRUYENDO EXCELENCIA · RESOLUCIÓN 212 DE 2026
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Ruta de Alto Rendimiento: <span class="text-gold-400">Sustanciador (4SU-08)</span>
+              </h2>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Entrenamiento focalizado exclusivamente en el <strong>Manual Específico de Funciones MC-M-01 (V.10)</strong> y el formato <strong>TH-F-211 (V.3)</strong>. Sin temas de relleno: cada artículo, plazo y caso práctico está calibrado para superar el examen eliminatorio.
+              </p>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap gap-3">
+              <button onclick="switchTab('simulacro')" class="w-full sm:w-auto px-5 py-3 bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold rounded-xl text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> Iniciar Simulacro
+              </button>
+              <button onclick="switchTab('manual')" class="w-full sm:w-auto px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl text-sm border border-white/20 transition active:scale-95 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-book-open"></i> Estudiar Manual
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjetas de Métricas en Vivo (LocalStorage) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold mb-1">
+              <span>MANUAL DOMINADO</span>
+              <i class="fa-solid fa-list-check text-gold-500 text-base"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white" id="stat-manual">0 / 10</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Funciones esenciales</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold mb-1">
+              <span>PLAN 90 DÍAS</span>
+              <i class="fa-solid fa-calendar-days text-emeraldPgn-500 text-base"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white" id="stat-days">0%</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="stat-days-sub">0 de 90 días completados</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold mb-1">
+              <span>ÚLTIMO SIMULACRO</span>
+              <i class="fa-solid fa-bullseye text-blue-600 dark:text-blue-400 text-base"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white" id="stat-sim-score">--</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Meta eliminatoria: ≥ 65 pts</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold mb-1">
+              <span>ASIGNACIÓN BÁSICA</span>
+              <i class="fa-solid fa-coins text-gold-500 text-base"></i>
+            </div>
+            <div class="text-xl sm:text-2xl font-extrabold text-emeraldPgn-500 dark:text-emerald-400">$4.183.546</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Vigencia 2025 · 39 Vacantes</p>
+          </div>
+        </div>
+
+        <!-- Calculadora de Ponderación del Concurso (Art. 18 Res. 076/2026) + Ficha Técnica -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Calculadora Interactiva -->
+          <div class="lg:col-span-7 bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-bold text-lg text-navy-900 dark:text-white flex items-center gap-2">
+                  <i class="fa-solid fa-calculator text-gold-500"></i> Simulador de Puntaje Ponderado
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Art. 18 Resolución 076 de 2026 y Art. 216 Decreto Ley 262 de 2000</p>
+              </div>
+              <span id="calc-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emeraldPgn-500/15 text-emeraldPgn-600 dark:text-emerald-300">
+                EN LISTA DE ELEGIBLES
+              </span>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Slider 1: Conocimientos (60%) -->
+              <div class="p-3.5 rounded-xl bg-cream dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700">
+                <div class="flex justify-between items-center mb-1.5">
+                  <label for="slider-conocimientos" class="text-sm font-bold text-navy-900 dark:text-white">
+                    1. Prueba de Conocimientos <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">(ELIMINATORIA · 60%)</span>
+                  </label>
+                  <span id="val-conocimientos" class="text-sm font-extrabold text-navy-900 dark:text-gold-400">75.0 pts</span>
+                </div>
+                <input type="range" id="slider-conocimientos" min="0" max="100" step="0.5" value="75" class="w-full accent-navy-900 dark:accent-gold-500 cursor-pointer" oninput="updateScoreCalc()">
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <span>0 pts</span>
+                  <span class="font-bold text-amber-600 dark:text-amber-400">Mínimo aprobatorio: 65.00 pts</span>
+                  <span>100 pts</span>
+                </div>
+              </div>
+
+              <!-- Slider 2: Comportamentales (20%) -->
+              <div class="p-3.5 rounded-xl bg-cream dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700">
+                <div class="flex justify-between items-center mb-1.5">
+                  <label for="slider-comportamental" class="text-sm font-bold text-navy-900 dark:text-white">
+                    2. Competencias Comportamentales <span class="text-xs font-normal text-slate-500">(Clasificatoria · 20%)</span>
+                  </label>
+                  <span id="val-comportamental" class="text-sm font-extrabold text-navy-900 dark:text-gold-400">80.0 pts</span>
+                </div>
+                <input type="range" id="slider-comportamental" min="0" max="100" step="0.5" value="80" class="w-full accent-navy-900 dark:accent-gold-500 cursor-pointer" oninput="updateScoreCalc()">
+              </div>
+
+              <!-- Slider 3: Antecedentes (20%) -->
+              <div class="p-3.5 rounded-xl bg-cream dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700">
+                <div class="flex justify-between items-center mb-1.5">
+                  <label for="slider-antecedentes" class="text-sm font-bold text-navy-900 dark:text-white">
+                    3. Análisis de Antecedentes <span class="text-xs font-normal text-slate-500">(Clasificatoria · 20%)</span>
+                  </label>
+                  <span id="val-antecedentes" class="text-sm font-extrabold text-navy-900 dark:text-gold-400">60.0 pts</span>
+                </div>
+                <input type="range" id="slider-antecedentes" min="0" max="100" step="0.5" value="60" class="w-full accent-navy-900 dark:accent-gold-500 cursor-pointer" oninput="updateScoreCalc()">
+              </div>
+            </div>
+
+            <!-- Resultado Total -->
+            <div id="calc-result-box" class="mt-5 p-4 rounded-xl bg-emeraldPgn-500/10 border border-emeraldPgn-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 block">Puntaje Final Total Ponderado</span>
+                <p id="calc-feedback" class="text-xs text-slate-700 dark:text-slate-200 mt-0.5">
+                  Superas el mínimo eliminatorio (65.0) y alcanzas el umbral de elegibles (≥ 70.00).
+                </p>
+              </div>
+              <div class="text-3xl font-black text-emeraldPgn-600 dark:text-emerald-400 shrink-0" id="calc-total">
+                73.00 <span class="text-sm font-semibold">/ 100</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distribución de las 39 Vacantes y Dependencias -->
+          <div class="lg:col-span-5 bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700 flex flex-col">
+            <h3 class="font-bold text-lg text-navy-900 dark:text-white flex items-center gap-2 mb-1">
+              <i class="fa-solid fa-building-columns text-gold-500"></i> Ubicación y Dependencias (39)
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+              Planta Globalizada (Art. 7 num. 34 Decreto Ley 262 de 2000): el nombramiento puede distribuirse según necesidades del servicio.
+            </p>
+
+            <input type="text" id="search-sedes" onkeyup="filterSedes()" placeholder="Filtrar sede o dependencia (ej. Guaviare, Instrucción)..." class="w-full px-3.5 py-2 text-xs rounded-xl bg-cream dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-gold-500 mb-3">
+
+            <div id="sedes-list" class="space-y-2 overflow-y-auto max-h-72 pr-1 text-xs">
+              <!-- Poblado por JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MÓDULO 2: MANUAL DE FUNCIONES INTERACTIVO (MC-M-01 V.10)  -->
+      <!-- ========================================================= -->
+      <section id="view-manual" class="view-section hidden space-y-6 animate-view">
+        
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">Manual Específico MC-M-01 · Versión 10 (10/08/2026)</span>
+              <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-0.5">Perfil Integral: Sustanciador (4SU-08)</h2>
+            </div>
+            <div class="flex items-center gap-2 text-xs bg-cream dark:bg-slate-900 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+              <i class="fa-solid fa-graduation-cap text-navy-900 dark:text-gold-400"></i>
+              <span><strong>Requisitos:</strong> Bachiller + 1 año exp. relacionada (Equiv. Art. 20 D.L. 263/2000)</span>
+            </div>
+          </div>
+
+          <!-- Propósito Principal -->
+          <div class="mt-4 p-4 rounded-xl bg-navy-900 text-white border-l-4 border-gold-500">
+            <span class="text-[11px] uppercase tracking-wider font-bold text-gold-400 block mb-1">V. Propósito Principal del Empleo</span>
+            <p class="font-serif text-sm sm:text-base leading-relaxed">
+              “Sustanciar los conceptos y procesos asignados y recopilar información pertinente para facilitar el desarrollo de las actividades de la dependencia de acuerdo con los procedimientos y normas vigentes.”
+            </p>
+          </div>
+
+          <!-- Sub-navegación interna del Manual -->
+          <div class="flex flex-wrap gap-2 mt-5">
+            <button onclick="switchManualSub('funciones')" id="subbtn-funciones" class="manual-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">
+              10 Funciones Esenciales
+            </button>
+            <button onclick="switchManualSub('conocimientos')" id="subbtn-conocimientos" class="manual-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              7 Conocimientos Esenciales
+            </button>
+            <button onclick="switchManualSub('comportamentales')" id="subbtn-comportamentales" class="manual-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              5 Competencias Comportamentales
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBVISTA 1: 10 FUNCIONES ESENCIALES -->
+        <div id="manual-sub-funciones" class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              Marca cada función como <strong>Dominada</strong> cuando comprendas qué haces en el escritorio y cuál es el límite frente al Nivel Profesional (Art. 4 D.L. 264/2000 y Arts. 9–11 Res. 253/2012).
+            </p>
+            <input type="text" id="search-funciones" onkeyup="renderFunciones()" placeholder="Buscar función (ej. audiencias, petición)..." class="sm:w-64 px-3.5 py-2 text-xs rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-gold-500">
+          </div>
+          <div id="funciones-container" class="space-y-3">
+            <!-- Renderizado dinámico JS -->
+          </div>
+        </div>
+
+        <!-- SUBVISTA 2: 7 CONOCIMIENTOS ESENCIALES -->
+        <div id="manual-sub-conocimientos" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Renderizado dinámico JS -->
+        </div>
+
+        <!-- SUBVISTA 3: 5 COMPETENCIAS COMPORTAMENTALES -->
+        <div id="manual-sub-comportamentales" class="hidden space-y-4">
+          <!-- Renderizado dinámico JS -->
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MÓDULO 3: LOS 4 PILARES JURÍDICOS Y FLASHCARDS            -->
+      <!-- ========================================================= -->
+      <section id="view-pilares" class="view-section hidden space-y-6 animate-view">
+        
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">Regla Anti-Dispersión · Matriz Normativa Oficial</span>
+          <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-0.5">Los 4 Pilares de Dominio Profundo</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Domina la estructura constitucional, la separación entre Instrucción y Juzgamiento, los plazos procesales y las tarjetas de memoria rápida.
+          </p>
+
+          <!-- Selector de Pilar -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+            <button onclick="selectPilar(0)" id="pilar-btn-0" class="pilar-tab-btn p-3 rounded-xl text-left border-2 border-navy-900 bg-navy-900 text-white transition">
+              <span class="text-[10px] uppercase font-bold text-gold-400 block">Pilar 1</span>
+              <span class="text-xs font-bold">Estado y PGN</span>
+            </button>
+            <button onclick="selectPilar(1)" id="pilar-btn-1" class="pilar-tab-btn p-3 rounded-xl text-left border border-slate-200 dark:border-slate-700 bg-cream dark:bg-slate-900 text-slate-700 dark:text-slate-200 transition">
+              <span class="text-[10px] uppercase font-bold text-gold-600 dark:text-gold-400 block">Pilar 2</span>
+              <span class="text-xs font-bold">Disciplinario</span>
+            </button>
+            <button onclick="selectPilar(2)" id="pilar-btn-2" class="pilar-tab-btn p-3 rounded-xl text-left border border-slate-200 dark:border-slate-700 bg-cream dark:bg-slate-900 text-slate-700 dark:text-slate-200 transition">
+              <span class="text-[10px] uppercase font-bold text-gold-600 dark:text-gold-400 block">Pilar 3</span>
+              <span class="text-xs font-bold">Petición y Archivo</span>
+            </button>
+            <button onclick="selectPilar(3)" id="pilar-btn-3" class="pilar-tab-btn p-3 rounded-xl text-left border border-slate-200 dark:border-slate-700 bg-cream dark:bg-slate-900 text-slate-700 dark:text-slate-200 transition">
+              <span class="text-[10px] uppercase font-bold text-gold-600 dark:text-gold-400 block">Pilar 4</span>
+              <span class="text-xs font-bold">Comportamental</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenido del Pilar Seleccionado -->
+        <div id="pilar-content-box" class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700">
+          <!-- Renderizado dinámico JS -->
+        </div>
+
+        <!-- SECCIÓN FLASHCARDS DE PLAZOS Y CONCEPTOS CLAVE -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-lg text-navy-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-gold-500"></i> Flashcards de Plazos y Términos Legales
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Toca cada tarjeta para voltearla y verificar el término exacto en días o meses.</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 self-start">
+              12 Tarjetas Críticas
+            </span>
+          </div>
+
+          <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Renderizado dinámico JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MÓDULO 4: PLAN INTENSIVO DE 90 DÍAS INTERACTIVO           -->
+      <!-- ========================================================= -->
+      <section id="view-plan90" class="view-section hidden space-y-6 animate-view">
+        
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emeraldPgn-600 dark:text-emerald-400">Cronograma Estructurado</span>
+              <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-0.5">Plan Intensivo de Entrenamiento · 90 Días</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Marca cada jornada cumplida. Tu avance se almacena automáticamente en tu dispositivo.</p>
+            </div>
+            <div class="w-full md:w-64">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Progreso Total</span>
+                <span id="plan-progress-label" class="text-emeraldPgn-600 dark:text-emerald-400">0 / 90 días</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="plan-progress-bar" class="h-full bg-gradient-to-r from-navy-900 via-gold-500 to-emeraldPgn-500 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtros de Fase -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+            <button onclick="selectPhase(1)" id="phase-btn-1" class="phase-btn p-4 rounded-xl text-left border-2 border-navy-900 bg-navy-900 text-white transition">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-gold-400">FASE 1 · DÍAS 1 AL 30</span>
+                <span id="phase-count-1" class="text-xs bg-white/15 px-2 py-0.5 rounded-full">0/30</span>
+              </div>
+              <div class="font-bold text-sm mt-1">Arquitectura del Estado y PGN</div>
+              <p class="text-[11px] text-slate-300 mt-0.5">C.P. 1991, D.L. 262/2000 y D.L. 1851/2021</p>
+            </button>
+
+            <button onclick="selectPhase(2)" id="phase-btn-2" class="phase-btn p-4 rounded-xl text-left border border-slate-200 dark:border-slate-700 bg-cream dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-gold-600 dark:text-gold-400">FASE 2 · DÍAS 31 AL 60</span>
+                <span id="phase-count-2" class="text-xs bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded-full">0/30</span>
+              </div>
+              <div class="font-bold text-sm mt-1">Sustanciación y Oficina Pública</div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Leyes 1952/2019, 2094/2021, 1755/2015 y 594/2000</p>
+            </button>
+
+            <button onclick="selectPhase(3)" id="phase-btn-3" class="phase-btn p-4 rounded-xl text-left border border-slate-200 dark:border-slate-700 bg-cream dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-gold-600 dark:text-gold-400">FASE 3 · DÍAS 61 AL 90</span>
+                <span id="phase-count-3" class="text-xs bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded-full">0/30</span>
+              </div>
+              <div class="font-bold text-sm mt-1">Simulacros y Calibración Nivel C</div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Velocidad de lectura y pruebas comportamentales</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de los 30 días de la fase seleccionada -->
+        <div id="days-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Renderizado dinámico JS -->
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MÓDULO 5: SIMULACRO REAL TIPO EVALUADOR PGN (20 CASOS)    -->
+      <!-- ========================================================= -->
+      <section id="view-simulacro" class="view-section hidden space-y-6 animate-view">
+        
+        <!-- Pantalla de Configuración Inicial del Simulacro -->
+        <div id="sim-lobby" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 dark:border-slate-700">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold mb-2">
+              <i class="fa-solid fa-stopwatch"></i> PRUEBA ELIMINATORIA · MÍNIMO APROBATORIO: 65.00 / 100
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+              Simulacro de Juicio Situacional (20 Casos Reales)
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Banco de preguntas diseñado bajo la metodología de casos situacionales en dependencias reales de la PGN (Procuradurías Regionales/Provinciales de Instrucción, Juzgamiento, Judiciales y División de Registro de Sanciones). Incluye distractores de competencia funcional (Nivel Técnico vs. Profesional) y calibración comportamental Nivel B y C.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            <div class="p-5 rounded-2xl border-2 border-navy-900/15 dark:border-slate-700 bg-cream dark:bg-slate-900/70 flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h3 class="font-bold text-base text-navy-900 dark:text-white">Modo Práctica Guiada</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  Sin límite de tiempo. Recibes retroalimentación jurídica inmediata después de cada pregunta explicando por qué cada distractor es incorrecto.
+                </p>
+              </div>
+              <button onclick="startSimulacro('guided')" class="mt-5 w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition active:scale-95">
+                Comenzar Práctica Guiada
+              </button>
+            </div>
+
+            <div class="p-5 rounded-2xl border-2 border-gold-500/40 bg-cream dark:bg-slate-900/70 flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <h3 class="font-bold text-base text-navy-900 dark:text-white">Modo Examen Cronometrado</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  40 minutos totales (2 minutos por pregunta, ritmo real del concurso). Sin pistas hasta finalizar. Evalúa si superas los <strong>65 puntos</strong>.
+                </p>
+              </div>
+              <button onclick="startSimulacro('exam')" class="mt-5 w-full py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-sm transition active:scale-95">
+                Iniciar Examen Eliminatorio
+              </button>
+            </div>
+          </div>
+
+          <!-- Historial de Intentos -->
+          <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-sm text-navy-900 dark:text-white mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-gold-500"></i> Historial de Simulacros Realizados
+            </h4>
+            <div id="sim-history-list" class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+              Aún no has completado ningún simulacro. ¡Inicia tu primera evaluación arriba!
+            </div>
+          </div>
+        </div>
+
+        <!-- Pantalla Activa del Simulacro -->
+        <div id="sim-active" class="hidden space-y-4">
+          <!-- Barra superior de estado del examen -->
+          <div class="bg-navy-900 text-white p-4 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span id="sim-q-counter" class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs">
+                Pregunta 1 de 20
+              </span>
+              <span id="sim-q-pillar" class="text-xs text-slate-300 font-medium">Pilar 1 · Estructura PGN</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div id="sim-timer-box" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 text-gold-400 font-mono font-bold text-sm">
+                <i class="fa-regular fa-clock"></i>
+                <span id="sim-timer">40:00</span>
+              </div>
+              <button onclick="abortSimulacro()" class="text-xs text-slate-300 hover:text-white underline">
+                Salir
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Caso Práctico -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700">
+            <div class="inline-block px-2.5 py-1 rounded-md bg-cream dark:bg-slate-900 text-[11px] font-bold text-navy-900 dark:text-gold-400 border border-slate-200 dark:border-slate-700 mb-3" id="sim-q-func">
+              Función Esencial #1
+            </div>
+            
+            <p id="sim-q-stem" class="font-serif text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed mb-6">
+              <!-- Enunciado del caso -->
+            </p>
+
+            <div id="sim-options-container" class="space-y-3">
+              <!-- Opciones A, B, C, D -->
+            </div>
+
+            <!-- Caja de Retroalimentación Jurídica (Modo Guiado) -->
+            <div id="sim-feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border text-xs sm:text-sm leading-relaxed">
+              <!-- Explicación detallada -->
+            </div>
+
+            <!-- Controles de Navegación -->
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+              <button id="sim-prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+              </button>
+              <button id="sim-next-btn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+                Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pantalla de Resultados Finales -->
+        <div id="sim-results" class="hidden space-y-6">
+          <div id="sim-result-banner" class="rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+            <!-- Dinámico: Aprobado >= 65 o No Aprobado -->
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-700">
+            <h3 class="font-bold text-lg text-navy-900 dark:text-white mb-4">Revisión Detallada de los 20 Casos</h3>
+            <div id="sim-review-list" class="space-y-4">
+              <!-- Desglose pregunta por pregunta -->
+            </div>
+            <div class="mt-6 flex justify-end">
+              <button onclick="resetSimulacroView()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">
+                Volver al Lobby de Simulacros
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 flex justify-around items-center shadow-lg" id="mobile-nav">
+    <button data-tab="dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-navy-900 dark:text-gold-400 font-bold text-[10px] transition">
+      <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
+      <span>Inicio</span>
+    </button>
+    <button data-tab="manual" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px] transition">
+      <i class="fa-solid fa-book-bookmark text-base mb-0.5"></i>
+      <span>Manual</span>
+    </button>
+    <button data-tab="pilares" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px] transition">
+      <i class="fa-solid fa-scale-balanced text-base mb-0.5"></i>
+      <span>Pilares</span>
+    </button>
+    <button data-tab="plan90" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px] transition">
+      <i class="fa-solid fa-calendar-check text-base mb-0.5"></i>
+      <span>90 Días</span>
+    </button>
+    <button data-tab="simulacro" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px] transition">
+      <i class="fa-solid fa-file-signature text-base mb-0.5"></i>
+      <span>Simulacro</span>
+    </button>
+  </nav>
+
+  <!-- SCRIPT PRINCIPAL: PWA MANIFEST DINÁMICO, DATOS OFICIALES Y MOTOR DE EVALUACIÓN -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN DINÁMICA DE MANIFEST.JSON E ICONO SVG PARA PWA ANDROID
+    // =========================================================================
+    (function setupDynamicPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#162B4D"/><rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#C59B27" stroke-width="14"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="150" fill="#C59B27">PGN</text><text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="68" fill="#FFFFFF">4SU-08</text></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      const manifest = {
+        name: 'PGN 2026 · Entrenador Sustanciador 4SU-08',
+        short_name: 'PGN 4SU-08',
+        description: 'Plataforma interactiva de entrenamiento para el concurso de méritos PGN Convocatoria 260-2026',
+        start_url: window.location.href,
+        display: 'standalone',
+        background_color: '#FAF8F5',
+        theme_color: '#162B4D',
+        orientation: 'portrait-primary',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      try {
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(blob);
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestURL;
+        document.head.appendChild(link);
+      } catch (e) {
+        console.warn('Manifest dinámico omitido en entorno restringido:', e);
+      }
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('native-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    document.getElementById('native-install-btn')?.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('¡Aplicación instalada en tu dispositivo!', 'success');
+      }
+      deferredPrompt = null;
+      togglePwaModal(false);
+    });
+
+    // =========================================================================
+    // 2. BASE DE CONOCIMIENTO OFICIAL (CONVOCATORIA 260-2026 Y MANUAL MC-M-01)
+    // =========================================================================
+    const SEDES_DATA = [
+      { tipo: 'Nivel Central · Bogotá', nombre: 'División de Registro de Sanciones y Causas de Inhabilidad (2) · Bogotá / Planta Global' },
+      { tipo: 'Nivel Central · Bogotá', nombre: 'División de Relacionamiento con el Ciudadano (1) · Bogotá / Planta Global' },
+      { tipo: 'Dependencias Habilitadas', nombre: 'División Financiera y División de Gestión Humana' },
+      { tipo: 'Dependencias Habilitadas', nombre: 'Procuraduría Judicial y Procuraduría Auxiliar Asuntos Constitucionales' },
+      { tipo: 'Dependencias Habilitadas', nombre: 'Procuraduría Delegada con Funciones Mixtas / de Intervención / Disciplinaria de Juzgamiento' },
+      { tipo: 'Procuradurías Regionales de Instrucción', nombre: 'Antioquia (2), Cesar (1), Guaviare (1), Valle (1), Caquetá (1) o donde se ubique el cargo' },
+      { tipo: 'Procuradurías Provinciales de Instrucción', nombre: 'Amagá (1), Bucaramanga (1), Ocaña (1), Santa Marta (1), Valledupar (1), Cúcuta (1)' },
+      { tipo: 'Planta Global (Art. 7 num. 34 D.L. 262/2000)', nombre: 'Procuradurías Delegadas, Regionales, Distritales o Provinciales de Instrucción y Juzgamiento' }
+    ];
+
+    const FUNCIONES_DATA = [
+      {
+        num: 1,
+        titulo: 'Proyección de providencias, solicitudes, constancias y recursos',
+        texto: 'Apoyar en la proyección de providencias, solicitudes, constancias, recursos y todo aquello que guarde relación con el cumplimiento de las funciones de la dependencia, de conformidad con los procedimientos y la normatividad vigente.',
+        hacer: 'Redacta borradores de autos de trámite (apertura de indagación, traslado, pruebas), constancias secretariales de vencimiento de términos y oficios.',
+        noHacer: 'NO firma autos interlocutorios, pliegos de cargos ni fallos disciplinarios; esa potestad es exclusiva del Procurador o profesional competente.'
+      },
+      {
+        num: 2,
+        titulo: 'Elaboración de documentos de la dependencia',
+        texto: 'Apoyar con la elaboración de documentos relativos a las funciones de la dependencia, de acuerdo con la reglamentación aplicable.',
+        hacer: 'Aplica tablas de retención documental (TRD), plantillas oficiales del Sistema de Gestión de Calidad PGN, normas de redacción administrativa y ortografía jurídica.',
+        noHacer: 'NO modifica formatos institucionales codificados ni expide certificaciones oficiales sin firma del jefe de la dependencia.'
+      },
+      {
+        num: 3,
+        titulo: 'Actualización de sistemas de información (SIM)',
+        texto: 'Actualizar en los sistemas de información el estado de los procesos, consultas, conceptos y demás respuestas emitidas por la dependencia, de acuerdo con los procedimientos establecidos.',
+        hacer: 'Registra en tiempo real radicados, cambios de etapa procesal, correos electrónicos de sujetos procesales y fechas de notificación en el Sistema de Información Misional (SIM).',
+        noHacer: 'NO deja expedientes físicos o digitales con actuaciones sin registrar en el sistema, ya que altera la trazabilidad y genera alertas de vencimiento.'
+      },
+      {
+        num: 4,
+        titulo: 'Informes estadísticos y consolidación de datos',
+        texto: 'Elaborar los informes estadísticos y consolidar la información que le sea solicitada de acuerdo con los procedimientos y plazos establecidos.',
+        hacer: 'Cruza inventarios de expedientes activos, archivados, audiencias y peticiones en hojas de cálculo (Excel), verificando que coincidan 100% con el sistema.',
+        noHacer: 'NO altera cifras manualmente para "cuadrar" reportes sin actualizar primero los registros reales en el sistema de información.'
+      },
+      {
+        num: 5,
+        titulo: 'Control de audiencias programadas',
+        texto: 'Llevar el control de las audiencias programadas en los formatos establecidos para este fin.',
+        hacer: 'Administra la agenda de audiencias de pruebas, versión libre o juzgamiento, verificando disponibilidad de sala/enlace virtual, grabación y asistencia de sujetos procesales.',
+        noHacer: 'NO instala, dirige ni suspende por cuenta propia una audiencia disciplinaria; actúa bajo instrucción del funcionario comisionado.'
+      },
+      {
+        num: 6,
+        titulo: 'Elaboración de citaciones a las partes',
+        texto: 'Elaborar citaciones a las partes dentro de las diferentes audiencias conforme a la normatividad vigente.',
+        hacer: 'Verifica en el expediente las últimas direcciones físicas o correos electrónicos autorizados por investigado, defensor, quejoso y Ministerio Público, anexando constancia de envío.',
+        noHacer: 'NO envía citaciones a direcciones desactualizadas ignorando memoriales recientes de cambio de correo, pues genera nulidad por violación al debido proceso.'
+      },
+      {
+        num: 7,
+        titulo: 'Vigilancia del desarrollo y agilización de procesos',
+        texto: 'Vigilar el desarrollo y agilización de los procesos de acuerdo con las normas vigentes.',
+        hacer: 'Controla vencimientos de términos (indagación previa 6 meses, investigación 6 meses, traslados de alegatos) y alerta oportunamente al despacho para evitar prescripción o caducidad.',
+        noHacer: 'NO engaveta expedientes ni espera a que el término venza para informar al jefe inmediato.'
+      },
+      {
+        num: 8,
+        titulo: 'Atención a usuarios internos y externos',
+        texto: 'Atender las solicitudes de los usuarios internos y externos en relación con las actividades realizadas en la dependencia, de acuerdo con los procedimientos establecidos.',
+        hacer: 'Orienta con respeto, imparcialidad y claridad sobre el estado público de trámites, verificando siempre la identidad y calidad de sujeto procesal antes de exhibir expedientes.',
+        noHacer: 'NO entrega información ni permite acceso a expedientes disciplinarios en etapa de instrucción a terceros no legitimados (reserva legal).'
+      },
+      {
+        num: 9,
+        titulo: 'Apoyo a respuestas de derechos de petición',
+        texto: 'Apoyar las respuestas a los derechos de petición que le sean asignados, de acuerdo con los procedimientos y normas vigentes.',
+        hacer: 'Clasifica el tipo de petición según Ley 1755 de 2015 (15 días general, 10 días documentos, 30 días consulta, 5 días traslado por incompetencia) y proyecta respuesta de fondo.',
+        noHacer: 'NO responde con evasivas ni deja vencer el término de 10 días en solicitud de documentos (opera silencio administrativo positivo).'
+      },
+      {
+        num: 10,
+        titulo: 'Funciones legales y reglamentarias complementarias',
+        texto: 'Desempeñar las demás funciones establecidas por la ley, los estatutos o reglamentaciones internas o las que le sean asignadas, delegadas o encargadas por instancia competente acordes con el nivel, tipo, grado y propósito del cargo.',
+        hacer: 'Cumple el Art. 4 del Decreto Ley 264 de 2000 (funciones generales del Nivel Técnico: ejecución de procesos técnicos/tecnológicos) y Arts. 9–11 de la Resolución 253 de 2012.',
+        noHacer: 'NO acepta funciones propias del Nivel Profesional o Asesor que impliquen toma de decisiones jurídicas de fondo.'
+      }
+    ];
+
+    const CONOCIMIENTOS_DATA = [
+      {
+        titulo: '1. Constitución Política de Colombia',
+        icono: 'fa-landmark',
+        resumen: 'Fines esenciales del Estado (Art. 2), Derecho de Petición (Art. 23), Debido Proceso (Art. 29), Acceso a Documentos Públicos (Art. 74), Órganos de Control (Arts. 117–118), Principios de la Función Administrativa (Art. 209) y Ministerio Público (Arts. 275–284).'
+      },
+      {
+        titulo: '2. Herramientas Ofimáticas',
+        icono: 'fa-laptop-code',
+        resumen: 'Dominio práctico de procesadores de texto (Word: combinación de correspondencia para citaciones masivas, estilos institucionales, control de cambios), hojas de cálculo (Excel: tablas dinámicas, filtros, fórmulas COUNTIF/SUMIFS para informes estadísticos) y herramientas colaborativas.'
+      },
+      {
+        titulo: '3. Elaboración de Documentos de Oficina',
+        icono: 'fa-file-lines',
+        resumen: 'Redacción oficial clara y respetuosa: estructura de autos de trámite, constancias secretariales, actas de audiencia, oficios remisorio/traslado, memorandos internos y aplicación de la Guía Técnica Colombiana GTC 185.'
+      },
+      {
+        titulo: '4. Atención al Usuario',
+        icono: 'fa-headset',
+        resumen: 'Protocolos de servicio al ciudadano de la PGN, enfoque diferencial, trato digno, confidencialidad, verificación de legitimación procesal y canales de atención presencial, telefónica y virtual.'
+      },
+      {
+        titulo: '5. Gestión Pública y Funcionamiento del Estado',
+        icono: 'fa-sitemap',
+        resumen: 'Ramas del Poder Público vs. Órganos Autónomos de Control. Estructura orgánica de la PGN (Decreto Ley 262 de 2000 y Decreto Ley 1851 de 2021): separación entre Procuradurías de Instrucción y de Juzgamiento.'
+      },
+      {
+        titulo: '6. Sistemas de Gestión',
+        icono: 'fa-gears',
+        resumen: 'Modelo Integrado de Planeación y Gestión (MIPG), Sistema de Gestión de Calidad de la PGN (Proceso de Mejoramiento Continuo, mapas de procesos, indicadores de gestión) y Seguridad de la Información (Ley 1581 de 2012).'
+      },
+      {
+        titulo: '7. Gestión Documental',
+        icono: 'fa-folder-open',
+        resumen: 'Ley 594 de 2000 y Acuerdo AGN 001 de 2024: ciclo vital del documento (Archivo de Gestión, Central e Histórico), principios de procedencia y orden original, Tablas de Retención Documental (TRD), foliación y FUID.'
+      }
+    ];
+
+    const COMPORTAMENTALES_DATA = [
+      {
+        tipo: 'Transversal',
+        nombre: 'Responsabilidad con la Organización',
+        nivel: 'NIVEL B',
+        color: 'navy',
+        descripcion: 'Cumple con los deberes institucionales asumiendo las consecuencias de sus actos, protegiendo los recursos públicos y velando por la imagen y credibilidad de la Procuraduría General de la Nación.'
+      },
+      {
+        tipo: 'Transversal',
+        nombre: 'Organización del Trabajo',
+        nivel: 'NIVEL B',
+        color: 'navy',
+        descripcion: 'Establece prioridades según vencimiento de términos legales, ordena cronológicamente expedientes y distribuye eficazmente el tiempo para evitar represamientos en la dependencia.'
+      },
+      {
+        tipo: 'Por Perfil del Cargo',
+        nombre: 'Gestión de la Información',
+        nivel: 'NIVEL B',
+        color: 'gold',
+        descripcion: 'Recopila, clasifica, verifica la veracidad de los datos procesales y mantiene actualizados los sistemas institucionales garantizando disponibilidad, integridad y reserva legal.'
+      },
+      {
+        tipo: 'Por Perfil del Cargo',
+        nombre: 'Cumplimiento de Parámetros de Trabajo',
+        nivel: 'NIVEL C (Máxima Rigurosidad)',
+        color: 'emerald',
+        descripcion: 'Sigue estrictamente los procedimientos, formatos codificados, listas de chequeo y términos legales sin tomar atajos informales ni omitir validaciones, incluso bajo alta presión.'
+      },
+      {
+        tipo: 'Por Perfil del Cargo',
+        nombre: 'Objetividad',
+        nivel: 'NIVEL B',
+        color: 'gold',
+        descripcion: 'Sustancia actuaciones y atiende a quejosos e investigados con absoluta imparcialidad, basándose únicamente en las pruebas y normas vigentes sin dejarse influir por prejuicios o presiones externas.'
+      }
+    ];
+
+    const PILARES_CONTENT = [
+      {
+        titulo: 'Pilar 1: Estructura del Estado y Funcionamiento de la PGN',
+        normas: 'Constitución Política (Arts. 2, 6, 29, 117, 118, 209, 275–284) · Decreto Ley 262 de 2000 · Decreto Ley 1851 de 2021',
+        bloques: [
+          {
+            subtitulo: '1. Ubicación Constitucional (Art. 117 y 118 C.P.)',
+            texto: 'La PGN NO pertenece a la Rama Judicial ni Ejecutiva. Es un Órgano de Control autónomo e independiente. El Ministerio Público lo ejercen el Procurador General de la Nación (máximo director), el Defensor del Pueblo, procuradores delegados, agentes del Ministerio Público y personeros municipales.'
+          },
+          {
+            subtitulo: '2. Las Tres Funciones Misionales (Art. 277 C.P.)',
+            texto: 'a) Preventiva: Vigilar y advertir antes de que ocurra el daño, SIN coadministrar ni suspender actos administrativos. b) Intervención Judicial: Actuar como sujeto procesal especial ante jueces en defensa del orden jurídico y derechos fundamentales. c) Disciplinaria: Investigar y sancionar faltas disciplinarias ejerciendo el Poder Disciplinario Preferente (Art. 277 num. 6).'
+          },
+          {
+            subtitulo: '3. Separación Instrucción vs. Juzgamiento (Decreto Ley 1851 de 2021)',
+            texto: 'Para garantizar imparcialidad, la función disciplinaria se divide en dos dependencias distintas: las Procuradurías de Instrucción (indagación previa, investigación, pruebas y formulación de pliego de cargos) y las Procuradurías de Juzgamiento (descargos, pruebas de descargos, alegatos y fallo de primera instancia).'
+          }
+        ]
+      },
+      {
+        titulo: 'Pilar 2: Sustanciación Procesal y Derecho Disciplinario',
+        normas: 'Código General Disciplinario (Ley 1952 de 2019 modificada por Ley 2094 de 2021) · Decreto Ley 264 de 2000 (Art. 4)',
+        bloques: [
+          {
+            subtitulo: '1. Rol Técnico del Sustanciador (4SU-08)',
+            texto: 'Sustanciar es impulsar el trámite procesal: proyectar autos de mero trámite, elaborar constancias secretariales, librar citaciones y comunicaciones, foliar expedientes y actualizar el SIM. Las decisiones de fondo (autos interlocutorios, pliegos de cargos, fallos) son competencia exclusiva del funcionario titular.'
+          },
+          {
+            subtitulo: '2. Etapas y Plazos Disciplinarios Clave',
+            texto: '• Indagación Previa: 6 meses (cuando no está identificado el autor; si hay duda sobre autoría de elección popular aplica regla especial). • Investigación Disciplinaria: 6 meses (prorrogables hasta por otros 6 meses si hay varias faltas o investigados). • Traslado para alegatos previos al fallo: 10 días.'
+          },
+          {
+            subtitulo: '3. Notificaciones y Reserva Legal',
+            texto: 'Las actuaciones disciplinarias son reservadas hasta que se formule pliego de cargos o se ordene el archivo definitivo (Art. 115 CGD). Tipos de notificación: Personal (medios electrónicos autorizados o presencial), por Edicto (3 días hábiles si no comparece a notificación personal), por Estado (autos de trámite que no exigen notificación personal) y por Estrados (en audiencia).'
+          }
+        ]
+      },
+      {
+        titulo: 'Pilar 3: Derecho de Petición, Gestión Documental y MIPG',
+        normas: 'Ley 1755 de 2015 · Ley 594 de 2000 · Acuerdo AGN 001 de 2024 · Ley 1581 de 2012',
+        bloques: [
+          {
+            subtitulo: '1. Términos Estrictos del Derecho de Petición (Ley 1755 de 2015)',
+            texto: '• Petición general / queja / reclamo: 15 días hábiles. • Petición de documentos e información: 10 días hábiles (si no se responde en 10 días opera silencio administrativo positivo y deben entregarse en los 3 días hábiles siguientes). • Consultas: 30 días hábiles. • Traslado por falta de competencia (Art. 21): 5 días hábiles.'
+          },
+          {
+            subtitulo: '2. Gestión Documental y Ciclo Vital (Ley 594 de 2000)',
+            texto: 'Tres fases de archivo según Tablas de Retención Documental (TRD): Archivo de Gestión (trámite activo en la oficina), Archivo Central (consulta esporádica) y Archivo Histórico (conservación permanente). Principios rectores: Procedencia (no mezclar documentos de distintas dependencias) y Orden Original (secuencia cronológica de producción).'
+          },
+          {
+            subtitulo: '3. Protección de Datos y Sistemas de Gestión',
+            texto: 'Bajo la Ley 1581 de 2012 (Habeas Data), el sustanciador debe anonimizar datos sensibles de menores o víctimas antes de publicar estados o entregar copias a terceros autorizados, siguiendo los procedimientos del Sistema de Gestión de Calidad de la PGN.'
+          }
+        ]
+      },
+      {
+        titulo: 'Pilar 4: Calibración Comportamental (Niveles B y C)',
+        normas: 'Diccionario de Competencias Comportamentales PGN · Resolución 253 de 2012 (Arts. 9–11)',
+        bloques: [
+          {
+            subtitulo: '1. Cómo Resolver Dilemas de Nivel C (Cumplimiento de Parámetros)',
+            texto: 'En la prueba comportamental (20% clasificatoria), cualquier opción que sugiera "saltarse un paso del procedimiento para ahorrar tiempo", "entregar datos sin verificar en el sistema" o "hacer favores informales a conocidos" es INCORRECTA. Siempre elige la trazabilidad formal.'
+          },
+          {
+            subtitulo: '2. Objetividad e Imparcialidad (Nivel B)',
+            texto: 'Ante un quejoso insistente o un abogado agresivo, el sustanciador mantiene la calma, aplica exactamente el protocolo de atención al usuario y resuelve estrictamente conforme al expediente sin emitir juicios de valor personales.'
+          }
+        ]
+      }
+    ];
+
+    const FLASHCARDS_DATA = [
+      { q: 'Término general para resolver un Derecho de Petición de interés general o particular (Ley 1755/2015)', a: '15 días hábiles siguientes a su recepción.' },
+      { q: 'Término para resolver petición de documentos e información y efecto de no responder a tiempo', a: '10 días hábiles. Si no se responde, opera Silencio Administrativo Positivo y se entregan dentro de los 3 días hábiles siguientes.' },
+      { q: 'Término para resolver consultas ante autoridades públicas', a: '30 días hábiles siguientes a su recepción.' },
+      { q: 'Término para trasladar una petición por falta de competencia (Art. 21 Ley 1755/2015)', a: '5 días hábiles siguientes a la recepción, informando en el mismo acto al peticionario.' },
+      { q: 'Petición incompleta (Art. 17 Ley 1755/2015): plazo para requerir y plazo del ciudadano', a: '10 días hábiles para requerir al peticionario; este tiene máximo 1 mes para completar so pena de desistimiento tácito.' },
+      { q: 'Duración ordinaria de la Indagación Previa en el Código General Disciplinario', a: '6 meses (solo procede cuando no esté identificado el posible autor de la falta).' },
+      { q: 'Duración ordinaria de la Investigación Disciplinaria (Ley 1952/2019)', a: '6 meses, prorrogables hasta por otros 6 meses cuando sean varias faltas o dos o más investigados.' },
+      { q: '¿Hasta qué momento procesal tiene reserva la actuación disciplinaria?', a: 'Hasta que se formule pliego de cargos o se profiera decisión de archivo definitivo (Art. 115 CGD).' },
+      { q: 'Puntaje mínimo aprobatorio en la Prueba de Conocimientos (Eliminatoria - 60%)', a: '65.00 puntos sobre 100.00 (Art. 18 Resolución 076 de 2026).' },
+      { q: 'Puntaje mínimo total ponderado para integrar la Lista de Elegibles', a: '70.00 puntos sobre 100.00 (Art. 216 Decreto Ley 262 de 2000).' },
+      { q: 'Fases del ciclo vital de los documentos según Ley 594 de 2000', a: '1. Archivo de Gestión · 2. Archivo Central · 3. Archivo Histórico (regidos por TRD).' },
+      { q: 'Término de fijación del Edicto para notificar fallos disciplinarios cuando no hay notificación personal', a: '3 días hábiles (Art. 127 Código General Disciplinario).' }
+    ];
+
+    // =========================================================================
+    // 3. GENERACIÓN DEL PLAN DETALLADO DE 90 DÍAS
+    // =========================================================================
+    const PLAN_90_DAYS = (() => {
+      const f1Topics = [
+        'Ubicación Constitucional PGN vs. Ramas del Poder (Arts. 113–118 C.P.)',
+        'Ministerio Público: PGN, Defensoría y Personerías (Arts. 275–284 C.P.)',
+        'Fines del Estado y Principios de la Función Administrativa (Arts. 2 y 209 C.P.)',
+        'Responsabilidad de Servidores Públicos (Arts. 6, 122–124 C.P.)',
+        'Derecho Fundamental al Debido Proceso (Art. 29 C.P.) en sede administrativa',
+        'Derecho de Petición y Acceso a Documentos Públicos (Arts. 23 y 74 C.P.)',
+        'Función Preventiva de la PGN: alcance y prohibición de coadministrar',
+        'Función de Intervención Judicial ante jurisdicciones',
+        'Función Disciplinaria y Poder Disciplinario Preferente (Art. 277 num. 6)',
+        'Decreto Ley 262 de 2000: Naturaleza y autonomía de la PGN',
+        'Estructura Orgánica Nivel Central: Procuradurías Delegadas y Divisiones',
+        'Estructura Nivel Territorial: Procuradurías Regionales, Provinciales y Distritales',
+        'Planta Globalizada (Art. 7 num. 34 D.L. 262/2000): movilidad y reubicación',
+        'Decreto Ley 1851 de 2021: Reforma estructural y separación de roles',
+        'Procuradurías de Instrucción vs. Procuradurías de Juzgamiento',
+        'División de Registro de Sanciones y Causas de Inhabilidad (SIRI)',
+        'División de Relacionamiento con el Ciudadano: canales y protocolos',
+        'Nivel Técnico en la PGN: alcance del Art. 4 Decreto Ley 264 de 2000',
+        'Resolución 253 de 2012 (Arts. 9–11): funciones comunes de empleos técnicos',
+        'Repaso integral bloque constitucional (Días 1–19) + Mini-test 15 preguntas',
+        'Diferencia entre Sustanciar (proyectar/tramitar) y Decidir (fallar)',
+        'Control Fiscal (Contraloría) vs. Control Disciplinario (PGN): traslados',
+        'Acción Penal (Fiscalía) vs. Acción Disciplinaria (PGN): independencia',
+        'Mecanismos de protección constitucional: Tutela y Cumplimiento',
+        'Clasificación de los servidores públicos (empleados, trabajadores oficiales)',
+        'Régimen de inhabilidades, incompatibilidades y conflicto de intereses',
+        'Deberes y prohibiciones generales de los servidores públicos',
+        'Taller de análisis de casos sobre competencias de dependencias PGN',
+        'Repaso general Fase 1: Arquitectura Institucional y Decreto Ley 262/2000',
+        'SIMULACRO FASE 1 (40 preguntas cronometradas · Meta ≥ 70%)'
+      ];
+
+      const f2Topics = [
+        'Principios rectores del Código General Disciplinario (Leyes 1952/2019 y 2094/2021)',
+        'Ilicitud sustancial y culpabilidad (dolo y culpa gravísima/grave)',
+        'Sujetos procesales en el proceso disciplinario y sus facultades',
+        'Etapa de Indagación Previa: procedencia y término de 6 meses',
+        'Etapa de Investigación Disciplinaria: apertura, fines y término de 6 meses',
+        'Prórroga de investigación disciplinaria y cierre de investigación',
+        'Evaluación de la investigación: Pliego de Cargos vs. Archivo Definitivo',
+        'Etapa de Juzgamiento: descargos, práctica de pruebas y alegatos (10 días)',
+        'Autos de trámite/sustanciación vs. Autos interlocutorios y Fallos',
+        'Constancias secretariales: estructura, validez y control de ejecutoria',
+        'Notificación personal y por medios electrónicos (Ley 2094/2021)',
+        'Notificación por Estado, por Edicto (3 días) y por Estrados en audiencia',
+        'Control de audiencias programadas (Función 5) y formatos oficiales',
+        'Elaboración de citaciones a partes y testigos sin nulidades (Función 6)',
+        'Reserva legal de la actuación disciplinaria (Art. 115 CGD)',
+        'Recursos ordinarios: Reposición, Apelación y Queja (trámite de traslado)',
+        'Ley 1755 de 2015: Derecho de petición general (15 días) y especial',
+        'Petición de documentos (10 días) y Silencio Administrativo Positivo',
+        'Petición de consultas (30 días) y traslado por incompetencia (5 días)',
+        'Peticiones incompletas (Art. 17) y recurso de insistencia por reserva (Art. 26)',
+        'Ley 594 de 2000: Ciclo vital del documento (Gestión, Central, Histórico)',
+        'Principios archivísticos: Procedencia, Orden Original y Foliación',
+        'Tablas de Retención Documental (TRD) y Formato Único Inventario (FUID)',
+        'Acuerdo AGN 001 de 2024: gestión de expedientes electrónicos y híbridos',
+        'Sistema de Información Misional (SIM): actualización y trazabilidad (Función 3)',
+        'Ofimática aplicada: Excel para informes estadísticos mensuales (Función 4)',
+        'Redacción de documentos de oficina (GTC 185) y ortografía jurídica',
+        'MIPG y Sistema de Gestión de Calidad de la PGN (Proceso Mejoramiento Continuo)',
+        'Ley 1581 de 2012: Habeas Data y anonimización de datos sensibles',
+        'SIMULACRO FASE 2 (60 preguntas cronometradas · Meta ≥ 78%)'
+      ];
+
+      const f3Topics = [
+        'Taller intensivo de casos situacionales: Función 1 (Proyección de autos)',
+        'Taller intensivo de casos situacionales: Funciones 2 y 3 (Documentos y SIM)',
+        'Taller intensivo de casos situacionales: Funciones 4 y 5 (Estadísticas y Audiencias)',
+        'Taller intensivo de casos situacionales: Funciones 6 y 7 (Citaciones y Términos)',
+        'Taller intensivo de casos situacionales: Funciones 8 y 9 (Usuarios y Peticiones)',
+        'Competencia Comportamental: Cumplimiento de parámetros de trabajo (Nivel C)',
+        'Competencia Comportamental: Gestión de la información (Nivel B)',
+        'Competencia Comportamental: Objetividad (Nivel B)',
+        'Competencias Transversales: Responsabilidad y Organización del trabajo (Nivel B)',
+        'Técnica de lectura rápida de enunciados largos (regla de los 2 minutos)',
+        'Identificación y descarte de distractores por usurpación de funciones',
+        'Identificación de distractores por inversión de plazos legales',
+        'Simulacro Completo #1 (80 preguntas · 160 minutos) + Bitácora de errores',
+        'Análisis profundo de errores del Simulacro #1 y refuerzo normativo',
+        'Maratón de Flashcards de plazos (100% precisión en términos)',
+        'Casos integrados: Derecho de Petición dentro de expedientes reservados',
+        'Casos integrados: Nulidades procesales por fallas en citación/notificación',
+        'Simulacro Completo #2 (80 preguntas · 160 minutos) + Bitácora de errores',
+        'Análisis profundo de errores del Simulacro #2',
+        'Entrenamiento de resistencia mental y manejo de ansiedad en examen',
+        'Simulacro Completo #3 (100 preguntas · 200 minutos) estilo día real',
+        'Análisis profundo de errores del Simulacro #3',
+        'Repaso quirúrgico de Constitución Política y Decreto Ley 262/2000',
+        'Repaso quirúrgico de Ley 1952/2019, Ley 2094/2021 y Ley 1755/2015',
+        'Simulacro Completo #4 (100 preguntas · 200 minutos) · Meta ≥ 85%',
+        'Revisión de Gestión Documental, TRD, FUID y Ofimática',
+        'Simulacro Comportamental Específico (40 dilemas Nivel B y C)',
+        'Simulacro Final #5 de Consolidación Total (80 preguntas)',
+        'Revisión ligera de mapas mentales y descanso cognitivo activo',
+        'DÍA 90: Listo para ganar el examen eliminatorio de la PGN'
+      ];
+
+      const list = [];
+      f1Topics.forEach((t, i) => list.push({ day: i + 1, phase: 1, title: t, func: `F.${(i % 10) + 1}` }));
+      f2Topics.forEach((t, i) => list.push({ day: i + 31, phase: 2, title: t, func: `F.${(i % 10) + 1}` }));
+      f3Topics.forEach((t, i) => list.push({ day: i + 61, phase: 3, title: t, func: `F.${(i % 10) + 1}` }));
+      return list;
+    })();
+
+    // =========================================================================
+    // 4. BANCO DE 20 CASOS PRÁCTICOS SITUACIONALES (ESTILO EVALUADOR PGN)
+    // =========================================================================
+    const SIMULACRO_QUESTIONS = [
+      {
+        id: 1,
+        pilar: 'Pilar 1 · Estructura PGN',
+        func: 'Función #1 y #8 · Art. 277 C.P.',
+        stem: 'En la Procuraduría Regional donde laboras como Sustanciador (4SU-08), un grupo de ciudadanos radica un escrito solicitando que la Procuraduría suspenda de manera inmediata y definitiva los efectos de una resolución expedida por una Secretaría de Salud departamental, alegando ilegalidad manifiesta. Al proyectar el oficio de orientación y el trámite interno, ¿cuál es el fundamento constitucional correcto?',
+        options: [
+          'La PGN, en ejercicio de su función preventiva (Art. 277 C.P.), está facultada para revocar o suspender directamente actos administrativos departamentales cuando advierta ilegalidad.',
+          'La PGN pertenece a la Rama Judicial y, por ende, puede decretar la suspensión provisional de actos administrativos sin acudir ante un juez.',
+          'La PGN es un órgano de control autónomo que ejerce vigilancia preventiva sin coadministrar; la competencia para suspender o anular actos administrativos corresponde a la Jurisdicción de lo Contencioso Administrativo, sin perjuicio de iniciar acción disciplinaria o intervenir judicialmente.',
+          'La solicitud debe trasladarse por competencia a la Defensoría del Pueblo, por ser el único organismo del Ministerio Público que controla la legalidad de actos departamentales.'
+        ],
+        answer: 2,
+        explanation: 'Correcta: C. Según los artículos 117 y 277 de la Constitución Política, la PGN ejerce vigilancia preventiva sin coadministrar y carece de potestad para anular o suspender actos administrativos (competencia exclusiva de los jueces administrativos). A y B confunden la naturaleza del órgano de control; D atribuye una competencia inexistente a la Defensoría.'
+      },
+      {
+        id: 2,
+        pilar: 'Pilar 1 · Estructura PGN',
+        func: 'Función #1 · Art. 277 num. 6 C.P.',
+        stem: 'Durante el reparto en una Procuraduría Provincial de Instrucción, ingresa una queja contra un funcionario de una alcaldía municipal que ya venía siendo investigado por la Oficina de Control Interno Disciplinario de esa entidad por los mismos hechos. El profesional te pide proyectar el auto invocando las facultades constitucionales de la PGN. ¿Qué figura jurídica debe sustentarse?',
+        options: [
+          'El principio de subsidiariedad, según el cual la PGN solo actúa cuando la alcaldía archive definitivamente el expediente interno.',
+          'El poder disciplinario preferente (Art. 277 num. 6 C.P.), en virtud del cual la Procuraduría puede asumir el conocimiento de un proceso disciplinario iniciado por una oficina de control interno, desplazándola.',
+          'La función de intervención judicial, que convierte a la Procuraduría en segunda instancia jerárquica del alcalde municipal.',
+          'El control fiscal preferente del artículo 119 de la Constitución Política.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. El numeral 6 del artículo 277 C.P. otorga a la PGN el poder disciplinario preferente para iniciar, proseguir o remitir cualquier investigación de competencia de los órganos de control disciplinario interno. A es falsa porque no es subsidiario; C confunde intervención judicial; D corresponde a la Contraloría.'
+      },
+      {
+        id: 3,
+        pilar: 'Pilar 2 · Sustanciación Técnica',
+        func: 'Función #1 y #10 · Art. 4 D.L. 264/2000',
+        stem: 'El jefe inmediato de tu dependencia te solicita proyectar una constancia secretarial sobre el vencimiento de términos de traslado y actualizar el estado del expediente en el sistema, pero además te pide que redactes y firmes con tu nombre el fallo disciplinario sancionatorio de primera instancia porque hay congestión en el despacho. ¿Cómo debes actuar?',
+        options: [
+          'Redactar y firmar el fallo de primera instancia en aplicación del principio de eficacia administrativa (Art. 209 C.P.).',
+          'Elaborar la constancia secretarial y actualizar el sistema de información, pero abstenerte de firmar el fallo disciplinario, pues el Sustanciador (4SU-08) pertenece al Nivel Técnico y apoya actuaciones sin competencia legal para suscribir decisiones de fondo.',
+          'Firmar el fallo disciplinario únicamente si el jefe inmediato otorga autorización verbal dejando constancia en el FUID.',
+          'Negarse tanto a elaborar la constancia secretarial como a actualizar el sistema de información.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. Conforme al Manual MC-M-01 y al artículo 4 del Decreto Ley 264 de 2000, el nivel técnico apoya la proyección de providencias y elabora constancias secretariales, pero la firma de decisiones de fondo corresponde exclusivamente al funcionario competente.'
+      },
+      {
+        id: 4,
+        pilar: 'Pilar 3 · Derecho de Petición',
+        func: 'Función #7 y #9 · Ley 1755/2015 y Art. 115 CGD',
+        stem: 'En una Procuraduría Regional de Instrucción ingresa un escrito de un ciudadano solicitando copias simples de una investigación disciplinaria en curso contra un alcalde municipal, donde aún no se ha proferido pliego de cargos ni decisión de archivo. El peticionario no es sujeto procesal ni víctima. ¿Cuál es el plazo y fundamento correcto para proyectar respuesta?',
+        options: [
+          '15 días hábiles para entregar las copias porque toda actuación administrativa es pública según el Art. 74 C.P.',
+          '10 días hábiles para proyectar respuesta negando la entrega de las copias, invocando la reserva legal de las actuaciones disciplinarias en etapa de instrucción hasta el pliego de cargos o archivo definitivo.',
+          '5 días hábiles para trasladar la petición por falta de competencia a la Procuraduría Delegada de Juzgamiento.',
+          '30 días hábiles por tratarse de una consulta jurídica sobre un proceso reservado.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. La petición de documentos tiene término de 10 días hábiles (Art. 14 Ley 1755/2015), pero debe negarse motivadamente por existir reserva legal expresa en la etapa de instrucción disciplinaria hasta el pliego de cargos o archivo (Art. 115 Ley 1952/2019).'
+      },
+      {
+        id: 5,
+        pilar: 'Pilar 2 · Audiencias y Citaciones',
+        func: 'Función #3, #5 y #6',
+        stem: 'El Procurador Provincial programa una audiencia de testimonio para el viernes y te ordena elaborar las citaciones y actualizar el control de audiencias. Al revisar el expediente digital, adviertes que el abogado defensor registró un cambio de correo electrónico mediante memorial hace tres días, pero el sistema aún muestra el correo antiguo. ¿Qué debes hacer?',
+        options: [
+          'Enviar la citación únicamente al correo que aparece por defecto en el sistema para evitar retrasos.',
+          'Devolver el expediente al Procurador para que decida mediante auto interlocutorio cuál correo utilizar.',
+          'Actualizar en el sistema de información el nuevo correo aportado al expediente, remitir la citación a dicha dirección (dejando trazabilidad de envío), registrar la diligencia en el formato de control de audiencias y anexar la constancia al expediente.',
+          'Llamar al testigo y pedirle que le avise al abogado defensor sobre la fecha y hora de la audiencia.'
+        ],
+        answer: 2,
+        explanation: 'Correcta: C. Integra las Funciones 3 (actualizar sistemas), 5 (control de audiencias) y 6 (citar conforme a la normatividad vigente), garantizando el derecho de defensa y evitando nulidades procesales.'
+      },
+      {
+        id: 6,
+        pilar: 'Pilar 4 · Comportamental Nivel C',
+        func: 'Función #4 · Cumplimiento de Parámetros Nivel C',
+        stem: 'Faltando dos horas para el cierre del último día hábil del mes, el coordinador te solicita consolidar el informe estadístico mensual de procesos activos, archivados y derechos de petición. Al cruzar los datos manuales con el reporte del sistema institucional, detectas una diferencia de 4 expedientes que aparecen sin actualizar en la plataforma. ¿Cómo procedes?',
+        options: [
+          'Enviar el informe inmediatamente con los datos arrojados por el sistema para cumplir con la hora, aclarando verbalmente que luego se ajustará.',
+          'Modificar manualmente las cifras en la tabla de Excel para que coincidan con tu conteo físico sin alterar los registros del sistema.',
+          'Verificar los 4 expedientes discrepantes, actualizar su estado real en el sistema de información conforme al procedimiento establecido, consolidar el informe estadístico exacto y radicarlo dentro del plazo fijado.',
+          'Solicitar una prórroga de dos días hábiles argumentando que la inconsistencia del sistema impide entregar reportes.'
+        ],
+        answer: 2,
+        explanation: 'Correcta: C. Refleja el Nivel C en Cumplimiento de Parámetros de Trabajo y Nivel B en Gestión de la Información: no se entregan datos inconsistentes ni se manipulan cifras manualmente sin actualizar primero la fuente oficial.'
+      },
+      {
+        id: 7,
+        pilar: 'Pilar 1 · Estructura PGN',
+        func: 'Decreto Ley 1851 de 2021 · Instrucción vs. Juzgamiento',
+        stem: 'Un usuario externo acude a la Procuraduría Regional de Instrucción preguntando por qué el mismo Procurador que formuló el pliego de cargos contra un funcionario no será quien profiera el fallo disciplinario de primera instancia. Como Sustanciador (Función #8), ¿cuál es la explicación normativa correcta?',
+        options: [
+          'Porque los fallos de primera instancia de todos los servidores públicos los profiere exclusivamente el Procurador General de la Nación en Bogotá.',
+          'Porque, conforme al Decreto Ley 1851 de 2021 y la Ley 2094 de 2021, la función disciplinaria se dividió estrictamente entre dependencias de Instrucción (que investigan y formulan cargos) y dependencias de Juzgamiento (que tramitan descargos, alegatos y profieren fallo), garantizando imparcialidad.',
+          'Porque una vez formulado el pliego de cargos el expediente se remite a la Fiscalía General de la Nación para juzgamiento.',
+          'Porque la Procuraduría de Instrucción solo tiene competencia para imponer sanciones de amonestación escrita.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. El Decreto Ley 1851 de 2021 creó y reorganizó las dependencias de Instrucción y Juzgamiento en la PGN para asegurar la separación funcional entre quien acusa (formula pliego de cargos) y quien juzga en primera instancia.'
+      },
+      {
+        id: 8,
+        pilar: 'Pilar 3 · Derecho de Petición',
+        func: 'Función #9 · Art. 21 Ley 1755/2015',
+        stem: 'En la División de Relacionamiento con el Ciudadano se recibe un escrito dirigido a la PGN en el cual un ciudadano solicita el reconocimiento y pago de una pensión de vejez acumulada en un fondo privado de pensiones. Te asignan proyectar el trámite correspondiente. ¿Cuál es el término legal y la actuación procedente?',
+        options: [
+          'Proyectar respuesta de fondo negando la pensión dentro de los 15 días hábiles siguientes.',
+          'Proyectar oficio de traslado por falta de competencia al fondo de pensiones respectivo dentro de los 5 días hábiles siguientes a la recepción, enviando copia de dicho traslado al peticionario.',
+          'Archivar inmediatamente el documento sin responder por tratarse de un asunto entre particulares.',
+          'Requerir al ciudadano dentro de los 10 días hábiles para que aporte su historia laboral completa.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. El artículo 21 de la Ley 1755 de 2015 establece que si la autoridad no es competente debe informarlo dentro de los 5 días hábiles siguientes y remitir la petición al competente, enviando copia del oficio remisorio al interesado.'
+      },
+      {
+        id: 9,
+        pilar: 'Pilar 3 · Derecho de Petición',
+        func: 'Función #9 · Art. 14 num. 1 Ley 1755/2015',
+        stem: 'Un ciudadano radica una petición solicitando copia de una circular administrativa de carácter general y público expedida por la entidad (que no tiene reserva legal). Si la dependencia deja vencer los 10 días hábiles sin dar respuesta, ¿qué consecuencia jurídica se produce según la Ley 1755 de 2015?',
+        options: [
+          'Se entiende negada la solicitud por silencio administrativo negativo y el ciudadano debe interponer apelación.',
+          'Opera el silencio administrativo positivo, por lo que la petición se entiende aceptada y las copias deben entregarse dentro de los 3 días hábiles siguientes.',
+          'El término se prorroga automáticamente por otros 15 días hábiles sin necesidad de informar al peticionario.',
+          'Se configura el desistimiento tácito de la solicitud.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. Según el numeral 1 del artículo 14 de la Ley 1755 de 2015, las peticiones de documentos e información deben resolverse en 10 días hábiles; si no se da respuesta en ese lapso, se entiende aceptada la solicitud y los documentos deben entregarse dentro de los 3 días hábiles siguientes.'
+      },
+      {
+        id: 10,
+        pilar: 'Pilar 3 · Gestión Documental',
+        func: 'Función #2 y #10 · Ley 594 de 2000',
+        stem: 'Al organizar los expedientes físicos de una Procuraduría Provincial para realizar una transferencia documental primaria al Archivo Central conforme a las Tablas de Retención Documental (TRD), adviertes que un auxiliar mezcló documentos de procesos disciplinarios con facturas de caja menor de la oficina y desordenó los folios cronológicos. ¿Qué principios archivísticos se vulneraron?',
+        options: [
+          'Principio de publicidad y principio de celeridad procesal.',
+          'Principio de procedencia (cada documento debe conservarse en el fondo/dependencia que lo produjo) y principio de orden original (secuencia cronológica en que se tramitó el expediente).',
+          'Principio de doble conformidad y principio de tipicidad.',
+          'Principio de economía presupuestal y principio de anualidad.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. La Ley 594 de 2000 (Ley General de Archivos) establece como pilares técnicos de la organización documental los principios de procedencia y orden original, indispensables antes de diligenciar el Formato Único de Inventario Documental (FUID).'
+      },
+      {
+        id: 11,
+        pilar: 'Pilar 2 · Derecho Disciplinario',
+        func: 'Función #7 · Vigilancia de Términos (CGD)',
+        stem: 'Al revisar el inventario de expedientes a tu cargo para alertar sobre vencimientos de términos (Función #7), encuentras una Indagación Previa abierta hace 5 meses y 20 días contra "responsables por determinar" de una entidad territorial, sin que aún se haya individualizado al presunto autor ni se trate de un caso de excepción legal. ¿Qué alerta debes presentar al profesional o Procurador a cargo?',
+        options: [
+          'Que la indagación previa tiene una duración ordinaria de 6 meses, por lo que está próxima a vencer y debe evaluarse si procede el archivo o si ya existe mérito para abrir investigación disciplinaria.',
+          'Que no hay problema porque la indagación previa dura 2 años prorrogables por otros 2.',
+          'Que debes proyectar directamente un fallo absolutorio por vencimiento de términos.',
+          'Que el expediente debe enviarse de oficio a la Procuraduría de Juzgamiento para que continúe la indagación.'
+        ],
+        answer: 0,
+        explanation: 'Correcta: A. En el Código General Disciplinario (Ley 1952/2019 modificada por Ley 2094/2021), la indagación previa tiene una duración ordinaria de 6 meses. Vigilar ese vencimiento y alertar oportunamente materializa la Función #7.'
+      },
+      {
+        id: 12,
+        pilar: 'Pilar 2 · Notificaciones',
+        func: 'Función #1 y #6 · Art. 127 CGD',
+        stem: 'Proferido un fallo disciplinario de primera instancia en una Procuraduría Delegada Disciplinaria de Juzgamiento, se envió citación al investigado y a su defensor para surtir notificación personal sin que comparecieran ni autorizaran notificación electrónica dentro del término legal. El profesional te indica proyectar la notificación subsidiaria. ¿Cuál corresponde y por cuánto tiempo se fija?',
+        options: [
+          'Notificación por Estado fijado durante 1 día hábil.',
+          'Notificación por Edicto fijado en lugar visible de la secretaría (o medio electrónico institucional) durante 3 días hábiles.',
+          'Notificación por aviso publicada en un periódico de amplia circulación nacional durante 10 días.',
+          'Notificación por conducta concluyente automática al día siguiente.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. Conforme al Código General Disciplinario (Art. 127), los fallos que no puedan notificarse personalmente se notifican por edicto fijado durante 3 días hábiles.'
+      },
+      {
+        id: 13,
+        pilar: 'Pilar 1 · Régimen de Carrera PGN',
+        func: 'Convocatoria 260-2026 · Art. 7 num. 34 D.L. 262/2000',
+        stem: 'Un aspirante que gana el concurso de méritos para el cargo de Sustanciador (4SU-08) es nombrado inicialmente en una Procuraduría Provincial de Instrucción, pero seis meses después, por necesidades urgentes del servicio, la administración ordena su reubicación en otra dependencia de la entidad. ¿Es jurídicamente válida esta decisión según las reglas de la Convocatoria 260-2026?',
+        options: [
+          'No es válida, porque los cargos de carrera tienen sede territorial inamovible durante los primeros 5 años.',
+          'Sí es válida, porque los empleos convocados hacen parte de la planta globalizada de la PGN y, en virtud del numeral 34 del artículo 7 del Decreto Ley 262 de 2000, pueden ser distribuidos y reubicados en cualquier tiempo según las necesidades del servicio.',
+          'Solo es válida si el empleado renuncia previamente a sus derechos de carrera administrativa.',
+          'Únicamente procede si existe sanción disciplinaria previa contra el funcionario.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. Está expresamente señalado en el Numeral 9 (Notas Generales) de la Convocatoria 260-2026 y en el Art. 7 num. 34 del Decreto Ley 262 de 2000: la planta global permite distribuir y reubicar empleos según las necesidades del servicio.'
+      },
+      {
+        id: 14,
+        pilar: 'Pilar 3 · Derecho de Petición',
+        func: 'Función #9 · Art. 17 Ley 1755/2015',
+        stem: 'Recibes para sustanciar un derecho de petición en el cual un ciudadano solicita una certificación sobre antecedentes disciplinarios especiales, pero omite indicar el número de identificación de la persona o entidad consultada, haciendo imposible tramitarlo. ¿Cuál es el procedimiento exacto que debes proyectar según el artículo 17 de la Ley 1755 de 2015?',
+        options: [
+          'Rechazar definitivamente la petición el mismo día ordenando su archivo definitivo.',
+          'Proyectar requerimiento al peticionario dentro de los 10 días hábiles siguientes a la radicación para que complete la información en el término máximo de 1 mes, advirtiendo que de no hacerlo se decretará el desistimiento tácito.',
+          'Esperar 30 días hábiles para ver si el ciudadano regresa por iniciativa propia.',
+          'Trasladar la petición incompleta a la Registraduría Nacional del Estado Civil en 5 días.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. El artículo 17 de la Ley 1755 de 2015 fija 10 días hábiles para requerir al peticionario cuando la solicitud está incompleta, otorgándole hasta 1 mes para completarla antes de declarar el desistimiento tácito.'
+      },
+      {
+        id: 15,
+        pilar: 'Pilar 4 · Comportamental Nivel B',
+        func: 'Objetividad (Nivel B) · Atención al Usuario (Función #8)',
+        stem: 'Un quejoso acude muy alterado a la ventanilla de la dependencia exigiendo que le entregues copia inmediata del expediente disciplinario contra un funcionario público, gritando que "todos en la oficina están encubriendo al investigado". El proceso aún no tiene pliego de cargos. ¿Cuál es la conducta que demuestra Objetividad (Nivel B)?',
+        options: [
+          'Responder en el mismo tono exigiendo respeto y pedir al vigilante que lo retire sin darle explicación.',
+          'Entregarle informalmente una copia sin radicado para calmarlo y evitar una queja contra ti.',
+          'Mantener la serenidad y un trato respetuoso, explicarle con fundamento legal que el expediente tiene reserva hasta el pliego de cargos o archivo (Art. 115 CGD) y orientarlo sobre su derecho a presentar peticiones o aportar pruebas si es del caso.',
+          'Decirle que el investigado probablemente será absuelto para que desista de seguir insistiendo.'
+        ],
+        answer: 2,
+        explanation: 'Correcta: C. La Objetividad (Nivel B) exige imparcialidad emocional, trato digno al ciudadano y aplicación estricta de la norma sin dejarse provocar ni emitir juicios anticipados sobre el resultado del proceso.'
+      },
+      {
+        id: 16,
+        pilar: 'Pilar 3 · Protección de Datos y Ofimática',
+        func: 'Función #2 y #3 · Ley 1581 de 2012',
+        stem: 'Te solicitan preparar un listado público para fijar en cartelera / portal web institucional con las notificaciones por estado de la semana (Función #2). En uno de los expedientes aparece mencionada la identidad de un menor de edad que fue víctima dentro de los hechos investigados. ¿Qué precaución obligatoria debes tomar?',
+        options: [
+          'Publicar el nombre completo del menor para garantizar el principio de máxima publicidad.',
+          'Anonimizar o suprimir los datos personales sensibles y la identidad del menor de edad (reemplazándolo por iniciales), en cumplimiento de la Ley 1581 de 2012 y la protección prevalente de los derechos de los niños.',
+          'No publicar ningún estado esa semana para evitar riesgos legales.',
+          'Publicar el nombre del menor únicamente si el quejoso lo autorizó en la queja inicial.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. La Ley 1581 de 2012 (protección de datos personales) y el interés superior del menor obligan a anonimizar datos sensibles en publicaciones y estados procesales.'
+      },
+      {
+        id: 17,
+        pilar: 'Pilar 1 · Dependencias PGN',
+        func: 'División de Registro de Sanciones y Causas de Inhabilidad',
+        stem: 'Si eres ubicado en la División de Registro de Sanciones y Causas de Inhabilidad (una de las dependencias iniciales previstas en la Convocatoria 260-2026) y recibes el reporte ejecutoriado de una sanción disciplinaria remitido por una personería municipal, ¿cuál es el propósito de tu labor de sustanciación?',
+        options: [
+          'Volver a juzgar el caso disciplinario para verificar si la personería valoró bien las pruebas.',
+          'Verificar el cumplimiento de los requisitos formales del reporte (providencia ejecutoriada, constancia de ejecutoria, identificación plena), actualizar el sistema de registro de antecedentes (SIRI) y proyectar las respuestas o constancias correspondientes.',
+          'Modificar el tiempo de inhabilidad impuesto por el personero si consideras que es muy alto.',
+          'Remitir el fallo a la Contraloría para que cobre la multa disciplinaria.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. La División de Registro de Sanciones administra el registro de sanciones e inhabilidades (SIRI), verificando requisitos formales de ejecutoria y garantizando la integridad de la base de datos institucional (Función #3).'
+      },
+      {
+        id: 18,
+        pilar: 'Pilar 2 · Procedimiento Disciplinario',
+        func: 'Función #1 · Recursos (Reposición y Apelación)',
+        stem: 'Notificado un auto que niega la práctica de una prueba solicitada por la defensa en etapa de investigación disciplinaria, el defensor interpone oportunamente recurso de apelación. Como Sustanciador (4SU-08), ¿qué actuación secretarial/técnica te corresponde apoyar antes de que el despacho resuelva sobre su concesión?',
+        options: [
+          'Resolver de fondo el recurso negando las pruebas porque son inconducentes.',
+          'Verificar la fecha de notificación y de radicación del escrito para dejar constancia secretarial de oportunidad (término legal), incorporar el memorial al expediente, actualizar el sistema y pasar el expediente al despacho para que el funcionario competente decida si lo concede.',
+          'Enviar inmediatamente el expediente original al superior jerárquico sin auto de concesión.',
+          'Archivar el recurso en una carpeta aparte hasta que se dicte el fallo final.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. El Sustanciador verifica oportunidad procesal, deja constancia secretarial, actualiza el SIM y proyecta el trámite para que el titular decida la concesión del recurso (Función #1 y #7).'
+      },
+      {
+        id: 19,
+        pilar: 'Pilar 4 · Comportamental Nivel B',
+        func: 'Organización del Trabajo (Nivel B) · Función #7',
+        stem: 'Al iniciar tu jornada lunes en una Procuraduría Provincial tienes cuatro tareas pendientes: (1) organizar el archivo inactivo del año pasado, (2) proyectar respuesta a un derecho de petición de documentos que vence hoy a las 5:00 p.m., (3) elaborar una citación para una audiencia programada en 15 días y (4) actualizar una estadística trimestral que se entrega el próximo mes. ¿Qué orden de prioridad refleja Organización del Trabajo (Nivel B)?',
+        options: [
+          '1 → 2 → 3 → 4, siguiendo el orden en que llegaron los papeles a tu escritorio.',
+          '2 → 3 → 4 → 1, priorizando el vencimiento perentorio del día (derecho de petición de documentos con silencio positivo), luego la citación procesal, después el reporte próximo y finalmente el archivo.',
+          '4 → 1 → 3 → 2, empezando por las tareas más largas para salir de ellas primero.',
+          '3 → 4 → 1 → 2, dejando el derecho de petición para el día siguiente.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. La Organización del Trabajo (Nivel B) exige jerarquizar actividades según impacto jurídico y vencimiento de términos perentorios, evitando el silencio administrativo positivo en el derecho de petición de documentos.'
+      },
+      {
+        id: 20,
+        pilar: 'Pilar 3 · Gestión Pública y MIPG',
+        func: 'Conocimientos Esenciales · Sistemas de Gestión',
+        stem: 'En el marco del Modelo Integrado de Planeación y Gestión (MIPG) y del Proceso de Mejoramiento Continuo de la PGN (encabezado del Manual MC-M-01), ¿cuál es la utilidad práctica de que el Sustanciador diligencie correctamente los formatos codificados de control de audiencias y estadísticas?',
+        options: [
+          'Cumplir un requisito meramente decorativo que solo revisan los auditores externos cada cinco años.',
+          'Garantizar la estandarización, trazabilidad, medición de indicadores de eficiencia y mejora continua de la gestión institucional, reduciendo reprocesos y riesgos de vencimiento de términos.',
+          'Reemplazar por completo las normas del Código General Disciplinario.',
+          'Permitir que el sustanciador pueda delegar sus funciones en los judicantes o practicantes.'
+        ],
+        answer: 1,
+        explanation: 'Correcta: B. Los sistemas de gestión (MIPG / SGC) buscan estandarizar procedimientos, asegurar trazabilidad documental y medir el desempeño institucional para la mejora continua.'
+      }
+    ];
+
+    // =========================================================================
+    // 5. ESTADO DE LA APLICACIÓN (PERSISTENCIA EN LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'pgn_2026_sustanciador_state_v1';
+    let appState = {
+      darkMode: false,
+      masteredFunctions: [], // IDs 1..10
+      completedDays: [],     // IDs 1..90
+      simHistory: []         // { date, mode, score, passed }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage:', e);
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+      refreshDashboardStats();
+    }
+
+    // =========================================================================
+    // 6. NAVEGACIÓN, TEMA OSCURO Y UTILIDADES UI
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('animate-view');
+        void target.offsetWidth;
+        target.classList.add('animate-view');
+      }
+
+      // Desktop nav styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-gold-500 text-navy-950 shadow-md';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all';
+        }
+      });
+
+      // Mobile nav styles
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-navy-900 dark:text-gold-400 font-bold text-[10px] transition';
+        } else {
+          btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px] transition';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn, .mob-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const iconDesk = document.getElementById('theme-icon-desktop');
+      const textDesk = document.getElementById('theme-text-desktop');
+      const iconMob = document.getElementById('theme-icon-mobile');
+
+      if (appState.darkMode) {
+        html.classList.add('dark');
+        if (iconDesk) iconDesk.className = 'fa-solid fa-sun text-gold-400';
+        if (textDesk) textDesk.textContent = 'Modo Lectura Diurna';
+        if (iconMob) iconMob.className = 'fa-solid fa-sun text-gold-400';
+      } else {
+        html.classList.remove('dark');
+        if (iconDesk) iconDesk.className = 'fa-solid fa-moon';
+        if (textDesk) textDesk.textContent = 'Modo Lectura Nocturna';
+        if (iconMob) iconMob.className = 'fa-solid fa-moon';
+      }
+    }
+
+    function togglePwaModal(show) {
+      const modal = document.getElementById('pwa-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emeraldPgn-500 text-white border-emerald-300'
+        : 'bg-navy-900 text-white border-gold-500';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 animate-view`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 7. LÓGICA DASHBOARD: CALCULADORA PONDERADA Y SEDES
+    // =========================================================================
+    function updateScoreCalc() {
+      const c = parseFloat(document.getElementById('slider-conocimientos').value);
+      const comp = parseFloat(document.getElementById('slider-comportamental').value);
+      const ant = parseFloat(document.getElementById('slider-antecedentes').value);
+
+      document.getElementById('val-conocimientos').textContent = `${c.toFixed(1)} pts`;
+      document.getElementById('val-comportamental').textContent = `${comp.toFixed(1)} pts`;
+      document.getElementById('val-antecedentes').textContent = `${ant.toFixed(1)} pts`;
+
+      const total = (c * 0.60) + (comp * 0.20) + (ant * 0.20);
+      const totalEl = document.getElementById('calc-total');
+      const badgeEl = document.getElementById('calc-badge');
+      const boxEl = document.getElementById('calc-result-box');
+      const fbEl = document.getElementById('calc-feedback');
+
+      totalEl.innerHTML = `${total.toFixed(2)} <span class="text-sm font-semibold">/ 100</span>`;
+
+      if (c < 65) {
+        badgeEl.textContent = 'ELIMINADO EN CONOCIMIENTOS';
+        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400';
+        boxEl.className = 'mt-5 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        totalEl.className = 'text-3xl font-black text-rose-600 dark:text-rose-400 shrink-0';
+        fbEl.textContent = `Aunque tu total sea ${total.toFixed(2)}, la Prueba de Conocimientos es ELIMINATORIA y exige mínimo 65.00 pts.`;
+      } else if (total < 70) {
+        badgeEl.textContent = 'NO ALCANZA LISTA DE ELEGIBLES';
+        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300';
+        boxEl.className = 'mt-5 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        totalEl.className = 'text-3xl font-black text-amber-600 dark:text-amber-400 shrink-0';
+        fbEl.textContent = 'Superaste el mínimo eliminatorio (65.0), pero el Art. 216 del D.L. 262/2000 exige ≥ 70.00 puntos totales para integrar lista de elegibles.';
+      } else {
+        badgeEl.textContent = 'EN LISTA DE ELEGIBLES';
+        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emeraldPgn-500/15 text-emeraldPgn-600 dark:text-emerald-300';
+        boxEl.className = 'mt-5 p-4 rounded-xl bg-emeraldPgn-500/10 border border-emeraldPgn-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        totalEl.className = 'text-3xl font-black text-emeraldPgn-600 dark:text-emerald-400 shrink-0';
+        fbEl.textContent = 'Superas el mínimo eliminatorio (65.0) y alcanzas el umbral legal (≥ 70.00) para integrar la Lista de Elegibles.';
+      }
+    }
+
+    function filterSedes() {
+      const q = document.getElementById('search-sedes').value.toLowerCase();
+      const container = document.getElementById('sedes-list');
+      const filtered = SEDES_DATA.filter(s => s.tipo.toLowerCase().includes(q) || s.nombre.toLowerCase().includes(q));
+      container.innerHTML = filtered.map(s => `
+        <div class="p-3 rounded-xl bg-cream dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700">
+          <span class="text-[10px] font-bold uppercase text-gold-600 dark:text-gold-400 block">${s.tipo}</span>
+          <span class="text-slate-700 dark:text-slate-200 font-medium">${s.nombre}</span>
+        </div>
+      `).join('');
+    }
+
+    function refreshDashboardStats() {
+      document.getElementById('stat-manual').textContent = `${appState.masteredFunctions.length} / 10`;
+      const pct = Math.round((appState.completedDays.length / 90) * 100);
+      document.getElementById('stat-days').textContent = `${pct}%`;
+      document.getElementById('stat-days-sub').textContent = `${appState.completedDays.length} de 90 días completados`;
+
+      if (appState.simHistory.length > 0) {
+        const last = appState.simHistory[0];
+        document.getElementById('stat-sim-score').textContent = `${last.score.toFixed(1)} pts`;
+      }
+    }
+
+    // =========================================================================
+    // 8. LÓGICA MÓDULO 2: MANUAL DE FUNCIONES INTERACTIVO
+    // =========================================================================
+    function switchManualSub(sub) {
+      ['funciones', 'conocimientos', 'comportamentales'].forEach(id => {
+        document.getElementById(`manual-sub-${id}`).classList.add('hidden');
+        const btn = document.getElementById(`subbtn-${id}`);
+        btn.className = 'manual-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition';
+      });
+      document.getElementById(`manual-sub-${sub}`).classList.remove('hidden');
+      document.getElementById(`subbtn-${sub}`).className = 'manual-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition';
+    }
+
+    function toggleFunctionMastered(num) {
+      const idx = appState.masteredFunctions.indexOf(num);
+      if (idx === -1) {
+        appState.masteredFunctions.push(num);
+        showToast(`Función #${num} marcada como dominada`, 'success');
+      } else {
+        appState.masteredFunctions.splice(idx, 1);
+      }
+      saveState();
+      renderFunciones();
+    }
+
+    function renderFunciones() {
+      const q = (document.getElementById('search-funciones')?.value || '').toLowerCase();
+      const container = document.getElementById('funciones-container');
+      const filtered = FUNCIONES_DATA.filter(f =>
+        f.titulo.toLowerCase().includes(q) || f.texto.toLowerCase().includes(q) || f.hacer.toLowerCase().includes(q)
+      );
+
+      container.innerHTML = filtered.map(f => {
+        const isDone = appState.masteredFunctions.includes(f.num);
+        return `
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border ${isDone ? 'border-emeraldPgn-500/50' : 'border-slate-200/80 dark:border-slate-700'} transition">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  #${f.num}
+                </span>
+                <div>
+                  <h4 class="font-bold text-base text-navy-900 dark:text-white">${f.titulo}</h4>
+                  <p class="font-serif text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1.5 leading-relaxed">
+                    "${f.texto}"
+                  </p>
+                </div>
+              </div>
+              <button onclick="toggleFunctionMastered(${f.num})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${isDone ? 'bg-emeraldPgn-500 text-white' : 'bg-cream dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200'}">
+                <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-circle'}"></i>
+                <span>${isDone ? 'Dominada' : 'Marcar Dominada'}</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/70 text-xs">
+              <div class="p-3 rounded-xl bg-emeraldPgn-500/10 text-slate-800 dark:text-slate-200">
+                <span class="font-bold text-emeraldPgn-600 dark:text-emerald-400 block mb-1">
+                  <i class="fa-solid fa-check mr-1"></i> Lo que SÍ haces en el escritorio:
+                </span>
+                ${f.hacer}
+              </div>
+              <div class="p-3 rounded-xl bg-rose-500/10 text-slate-800 dark:text-slate-200">
+                <span class="font-bold text-rose-600 dark:text-rose-400 block mb-1">
+                  <i class="fa-solid fa-ban mr-1"></i> Límite Nivel Técnico (Trampa de examen):
+                </span>
+                ${f.noHacer}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderConocimientosYComportamentales() {
+      const conBox = document.getElementById('manual-sub-conocimientos');
+      conBox.innerHTML = CONOCIMIENTOS_DATA.map(c => `
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-700">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center">
+              <i class="fa-solid ${c.icono}"></i>
+            </div>
+            <h4 class="font-bold text-sm text-navy-900 dark:text-white">${c.titulo}</h4>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.resumen}</p>
+        </div>
+      `).join('');
+
+      const compBox = document.getElementById('manual-sub-comportamentales');
+      compBox.innerHTML = COMPORTAMENTALES_DATA.map(comp => `
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy-900/10 dark:bg-white/10 text-navy-900 dark:text-slate-200">
+                ${comp.tipo}
+              </span>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${comp.nivel.includes('C') ? 'bg-emeraldPgn-500 text-white' : 'bg-gold-500 text-navy-950'}">
+                ${comp.nivel}
+              </span>
+            </div>
+            <h4 class="font-bold text-base text-navy-900 dark:text-white">${comp.nombre}</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${comp.descripcion}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. LÓGICA MÓDULO 3: LOS 4 PILARES Y FLASHCARDS GIRATORIAS
+    // =========================================================================
+    function selectPilar(idx) {
+      document.querySelectorAll('.pilar-tab-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'pilar-tab-btn p-3 rounded-xl text-left border-2 border-navy-900 bg-navy-900 text-white transition shadow-sm';
+        } else {
+          btn.className = 'pilar-tab-btn p-3 rounded-xl text-left border border-slate-200 dark:border-slate-700 bg-cream dark:bg-slate-900 text-slate-700 dark:text-slate-200 transition';
+        }
+      });
+
+      const p = PILARES_CONTENT[idx];
+      const box = document.getElementById('pilar-content-box');
+      box.innerHTML = `
+        <div class="border-b border-slate-200 dark:border-slate-700 pb-3 mb-4">
+          <h3 class="font-extrabold text-lg sm:text-xl text-navy-900 dark:text-white">${p.titulo}</h3>
+          <p class="text-xs font-semibold text-gold-600 dark:text-gold-400 mt-1">
+            <i class="fa-solid fa-gavel mr-1"></i> Sustento normativo: ${p.normas}
+          </p>
+        </div>
+        <div class="space-y-4">
+          ${p.bloques.map(b => `
+            <div class="p-4 rounded-xl bg-cream dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700">
+              <h4 class="font-bold text-sm text-navy-900 dark:text-gold-400 mb-1.5">${b.subtitulo}</h4>
+              <p class="font-serif text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${b.texto}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcards-grid');
+      grid.innerHTML = FLASHCARDS_DATA.map((fc, idx) => `
+        <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-44 cursor-pointer group select-none">
+          <div class="fc-inner relative w-full h-full transform-style-3d">
+            <!-- Frente -->
+            <div class="backface-hidden absolute inset-0 rounded-2xl p-5 bg-cream dark:bg-slate-900 border-2 border-navy-900/15 dark:border-slate-700 flex flex-col justify-between shadow-sm group-hover:border-gold-500 transition">
+              <div class="flex justify-between items-center text-[10px] font-bold text-gold-600 dark:text-gold-400 uppercase">
+                <span>Tarjeta #${idx + 1}</span>
+                <span><i class="fa-solid fa-rotate"></i> Voltear</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white leading-snug">
+                ${fc.q}
+              </p>
+              <span class="text-[10px] text-slate-400">Toca para ver el plazo/regla</span>
+            </div>
+            <!-- Reverso -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl p-5 bg-navy-900 text-white border-2 border-gold-500 flex flex-col justify-between shadow-md">
+              <span class="text-[10px] font-bold text-gold-400 uppercase">Respuesta Exacta</span>
+              <p class="text-xs sm:text-sm font-medium leading-relaxed text-slate-100">
+                ${fc.a}
+              </p>
+              <span class="text-[10px] text-gold-400/80">Toca para regresar</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 10. LÓGICA MÓDULO 4: PLAN INTENSIVO DE 90 DÍAS
+    // =========================================================================
+    let currentPhase = 1;
+
+    function selectPhase(phaseNum) {
+      currentPhase = phaseNum;
+      [1, 2, 3].forEach(p => {
+        const btn = document.getElementById(`phase-btn-${p}`);
+        if (p === phaseNum) {
+          btn.className = 'phase-btn p-4 rounded-xl text-left border-2 border-navy-900 bg-navy-900 text-white transition shadow-sm';
+        } else {
+          btn.className = 'phase-btn p-4 rounded-xl text-left border border-slate-200 dark:border-slate-700 bg-cream dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition';
+        }
+      });
+      renderDaysGrid();
+    }
+
+    function toggleDayCompleted(dayNum) {
+      const idx = appState.completedDays.indexOf(dayNum);
+      if (idx === -1) {
+        appState.completedDays.push(dayNum);
+        showToast(`¡Día ${dayNum} completado! Sigue así.`, 'success');
+      } else {
+        appState.completedDays.splice(idx, 1);
+      }
+      saveState();
+      renderDaysGrid();
+      updatePlanProgressUI();
+    }
+
+    function updatePlanProgressUI() {
+      const totalDone = appState.completedDays.length;
+      const pct = Math.round((totalDone / 90) * 100);
+      document.getElementById('plan-progress-label').textContent = `${totalDone} / 90 días (${pct}%)`;
+      document.getElementById('plan-progress-bar').style.width = `${pct}%`;
+
+      [1, 2, 3].forEach(p => {
+        const count = PLAN_90_DAYS.filter(d => d.phase === p && appState.completedDays.includes(d.day)).length;
+        const badge = document.getElementById(`phase-count-${p}`);
+        if (badge) badge.textContent = `${count}/30`;
+      });
+    }
+
+    function renderDaysGrid() {
+      const grid = document.getElementById('days-grid');
+      const days = PLAN_90_DAYS.filter(d => d.phase === currentPhase);
+      grid.innerHTML = days.map(d => {
+        const done = appState.completedDays.includes(d.day);
+        return `
+          <div onclick="toggleDayCompleted(${d.day})" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between gap-3 ${done ? 'bg-emeraldPgn-500/10 border-emeraldPgn-500/40' : 'bg-white dark:bg-slate-800 border-slate-200/80 dark:border-slate-700 hover:border-gold-500'}">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl font-extrabold text-xs flex flex-col items-center justify-center shrink-0 ${done ? 'bg-emeraldPgn-500 text-white' : 'bg-navy-900 text-gold-400'}">
+                <span class="text-[9px] uppercase opacity-80">Día</span>
+                <span>${d.day}</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase text-gold-600 dark:text-gold-400">Manual ${d.func}</span>
+                <h4 class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white leading-snug ${done ? 'line-through opacity-75' : ''}">
+                  ${d.title}
+                </h4>
+              </div>
+            </div>
+            <div class="text-lg shrink-0 ${done ? 'text-emeraldPgn-500' : 'text-slate-300 dark:text-slate-600'}">
+              <i class="fa-solid ${done ? 'fa-square-check' : 'fa-square'}"></i>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. LÓGICA MÓDULO 5: SIMULACRO REAL TIPO EVALUADOR PGN (20 CASOS)
+    // =========================================================================
+    let simState = {
+      mode: 'guided', // 'guided' | 'exam'
+      currentIndex: 0,
+      userAnswers: new Array(SIMULACRO_QUESTIONS.length).fill(null),
+      timerInterval: null,
+      secondsRemaining: 40 * 60
+    };
+
+    function startSimulacro(mode) {
+      simState.mode = mode;
+      simState.currentIndex = 0;
+      simState.userAnswers = new Array(SIMULACRO_QUESTIONS.length).fill(null);
+      simState.secondsRemaining = 40 * 60;
+
+      if (simState.timerInterval) clearInterval(simState.timerInterval);
+
+      document.getElementById('sim-lobby').classList.add('hidden');
+      document.getElementById('sim-results').classList.add('hidden');
+      document.getElementById('sim-active').classList.remove('hidden');
+
+      const timerBox = document.getElementById('sim-timer-box');
+      if (mode === 'exam') {
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        updateTimerDisplay();
+        simState.timerInterval = setInterval(() => {
+          simState.secondsRemaining--;
+          updateTimerDisplay();
+          if (simState.secondsRemaining <= 0) {
+            clearInterval(simState.timerInterval);
+            showToast('¡Tiempo finalizado! Calculando resultado...', 'info');
+            finishSimulacro();
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+      }
+
+      renderQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(simState.secondsRemaining / 60).toString().padStart(2, '0');
+      const s = (simState.secondsRemaining % 60).toString().padStart(2, '0');
+      document.getElementById('sim-timer').textContent = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const idx = simState.currentIndex;
+      const q = SIMULACRO_QUESTIONS[idx];
+      const chosen = simState.userAnswers[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('sim-q-counter').textContent = `Pregunta ${idx + 1} de ${SIMULACRO_QUESTIONS.length}`;
+      document.getElementById('sim-q-pillar').textContent = q.pilar;
+      document.getElementById('sim-q-func').textContent = q.func;
+      document.getElementById('sim-q-stem').textContent = q.stem;
+
+      const optContainer = document.getElementById('sim-options-container');
+      optContainer.innerHTML = q.options.map((optText, optIdx) => {
+        let btnClass = 'w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3 text-xs sm:text-sm ';
+        let badgeClass = 'w-7 h-7 rounded-lg font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 ';
+
+        if (simState.mode === 'guided' && chosen !== null) {
+          if (optIdx === q.answer) {
+            btnClass += 'border-emeraldPgn-500 bg-emeraldPgn-500/10 text-slate-900 dark:text-white';
+            badgeClass += 'bg-emeraldPgn-500 text-white';
+          } else if (optIdx === chosen) {
+            btnClass += 'border-rose-500 bg-rose-500/10 text-slate-900 dark:text-white';
+            badgeClass += 'bg-rose-500 text-white';
+          } else {
+            btnClass += 'border-slate-200 dark:border-slate-700 opacity-60';
+            badgeClass += 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+          }
+        } else {
+          if (optIdx === chosen) {
+            btnClass += 'border-navy-900 dark:border-gold-500 bg-navy-900/5 dark:bg-gold-500/10 text-navy-900 dark:text-white font-semibold';
+            badgeClass += 'bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950';
+          } else {
+            btnClass += 'border-slate-200 dark:border-slate-700 hover:border-gold-500 bg-cream/50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200';
+            badgeClass += 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300';
+          }
+        }
+
+        return `
+          <button onclick="selectAnswer(${optIdx})" class="${btnClass}">
+            <span class="${badgeClass}">${letters[optIdx]}</span>
+            <span class="leading-relaxed">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Retroalimentación inmediata solo en modo guiado
+      const fbBox = document.getElementById('sim-feedback-box');
+      if (simState.mode === 'guided' && chosen !== null) {
+        const isCorrect = chosen === q.answer;
+        fbBox.classList.remove('hidden');
+        fbBox.className = `mt-6 p-4 sm:p-5 rounded-xl border text-xs sm:text-sm leading-relaxed ${isCorrect ? 'bg-emeraldPgn-500/10 border-emeraldPgn-500/40 text-slate-800 dark:text-slate-100' : 'bg-rose-500/10 border-rose-500/40 text-slate-800 dark:text-slate-100'}`;
+        fbBox.innerHTML = `
+          <div class="font-extrabold mb-1 ${isCorrect ? 'text-emeraldPgn-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+            <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i>
+            ${isCorrect ? '¡Respuesta Correcta!' : `Respuesta Incorrecta (La correcta es la ${letters[q.answer]})`}
+          </div>
+          <p>${q.explanation}</p>
+        `;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      document.getElementById('sim-prev-btn').disabled = idx === 0;
+      const nextBtn = document.getElementById('sim-next-btn');
+      if (idx === SIMULACRO_QUESTIONS.length - 1) {
+        nextBtn.innerHTML = 'Finalizar y Calificar <i class="fa-solid fa-flag-checkered ml-1"></i>';
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emeraldPgn-500 hover:bg-emeraldPgn-600 text-white text-xs font-bold transition';
+      } else {
+        nextBtn.innerHTML = 'Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>';
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition';
+      }
+    }
+
+    function selectAnswer(optIdx) {
+      const idx = simState.currentIndex;
+      if (simState.mode === 'guided' && simState.userAnswers[idx] !== null) return; // Bloquea cambio en modo guiado tras ver explicación
+      simState.userAnswers[idx] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (simState.currentIndex > 0) {
+        simState.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (simState.currentIndex < SIMULACRO_QUESTIONS.length - 1) {
+        simState.currentIndex++;
+        renderQuestion();
+      } else {
+        finishSimulacro();
+      }
+    }
+
+    function abortSimulacro() {
+      if (simState.timerInterval) clearInterval(simState.timerInterval);
+      resetSimulacroView();
+    }
+
+    function resetSimulacroView() {
+      document.getElementById('sim-active').classList.add('hidden');
+      document.getElementById('sim-results').classList.add('hidden');
+      document.getElementById('sim-lobby').classList.remove('hidden');
+      renderSimHistory();
+    }
+
+    function finishSimulacro() {
+      if (simState.timerInterval) clearInterval(simState.timerInterval);
+
+      let correctCount = 0;
+      SIMULACRO_QUESTIONS.forEach((q, i) => {
+        if (simState.userAnswers[i] === q.answer) correctCount++;
+      });
+
+      const score100 = (correctCount / SIMULACRO_QUESTIONS.length) * 100;
+      const passed = score100 >= 65;
+
+      appState.simHistory.unshift({
+        date: new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        mode: simState.mode === 'exam' ? 'Examen Cronometrado' : 'Práctica Guiada',
+        score: score100,
+        correct: correctCount,
+        total: SIMULACRO_QUESTIONS.length,
+        passed
+      });
+      if (appState.simHistory.length > 10) appState.simHistory.pop();
+      saveState();
+
+      document.getElementById('sim-active').classList.add('hidden');
+      document.getElementById('sim-results').classList.remove('hidden');
+
+      const banner = document.getElementById('sim-result-banner');
+      banner.className = `rounded-2xl p-6 sm:p-8 text-white shadow-lg ${passed ? 'bg-gradient-to-r from-emeraldPgn-600 to-navy-900' : 'bg-gradient-to-r from-rose-700 to-navy-900'}`;
+      banner.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider mb-2">
+              ${passed ? 'APROBADO · SUPERA MÍNIMO ELIMINATORIO (65.0 PTS)' : 'NO APROBADO · POR DEBAJO DEL MÍNIMO ELIMINATORIO (65.0 PTS)'}
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black">Resultado: ${score100.toFixed(1)} / 100 puntos</h3>
+            <p class="text-sm text-slate-200 mt-1">
+              Acertaste <strong>${correctCount} de ${SIMULACRO_QUESTIONS.length}</strong> casos prácticos situacionales. Revisa abajo la explicación jurídica de cada pregunta.
+            </p>
+          </div>
+          <div class="text-5xl font-black text-gold-400 shrink-0">
+            ${score100.toFixed(0)}%
+          </div>
+        </div>
+      `;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewList = document.getElementById('sim-review-list');
+      reviewList.innerHTML = SIMULACRO_QUESTIONS.map((q, i) => {
+        const uAns = simState.userAnswers[i];
+        const isOk = uAns === q.answer;
+        return `
+          <div class="p-4 rounded-xl border ${isOk ? 'border-emeraldPgn-500/40 bg-emeraldPgn-500/5' : 'border-rose-500/40 bg-rose-500/5'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-navy-900 dark:text-gold-400">Caso #${i + 1} · ${q.pilar}</span>
+              <span class="text-xs font-extrabold ${isOk ? 'text-emeraldPgn-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                ${isOk ? 'Acierto' : `Fallaste (Elegiste: ${uAns !== null ? letters[uAns] : 'Sin responder'} · Correcta: ${letters[q.answer]})`}
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-2">${q.stem}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-900/70 p-3 rounded-lg">
+              ${q.explanation}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSimHistory() {
+      const box = document.getElementById('sim-history-list');
+      if (appState.simHistory.length === 0) return;
+      box.innerHTML = appState.simHistory.map(h => `
+        <div class="p-3 rounded-xl bg-cream dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700 flex items-center justify-between">
+          <div>
+            <span class="font-bold text-navy-900 dark:text-white">${h.mode}</span>
+            <span class="text-slate-400 ml-2">${h.date}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold ${h.passed ? 'text-emeraldPgn-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+              ${h.score.toFixed(1)} pts (${h.correct}/${h.total})
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 12. INICIALIZACIÓN AL CARGAR LA VENTANA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateScoreCalc();
+      filterSedes();
+      renderFunciones();
+      renderConocimientosYComportamentales();
+      selectPilar(0);
+      renderFlashcards();
+      updatePlanProgressUI();
+      renderDaysGrid();
+      renderSimHistory();
+      refreshDashboardStats();
+    });
+  </script>
+</body>
+</html>
